@@ -1,14 +1,17 @@
 // 簿記2級 参考書+問題集 アプリ本体。
-// 画面: ホーム(#/)、参考書(#/topic/ID)、問題(#/quiz/ID)、復習(#/review)、記録(#/settings)
+// 画面: ホーム(#/)、参考書(#/topic/ID)、問題(#/quiz/ID)、復習(#/review)、模試(#/mock・#/mock/run)、弱点分析(#/weak)、記録(#/settings)
 
 import { OPS } from './lib/calc.js';
 import { fmt, parseAmount, yen } from './lib/format.js';
 import { buildAccountIndex, gradeQuestion, SLIP_KINDS } from './lib/grading.js';
 import { escapeHtml as esc, renderInline, renderMarkdown } from './lib/markdown.js';
+import { BLUEPRINT, buildMock, fullScore, mockTopics, PASS_LINE, scoreMock, weakTopics } from './lib/mock.js';
 import { applyAnswer, dueQids, INTERVALS, nextDue, todayStr } from './lib/srs.js';
 import {
   emptyProgress,
+  loadMockRun,
   loadProgress,
+  saveMockRun,
   saveProgress,
   storageAvailable,
   topicStats,
@@ -204,10 +207,21 @@ function renderHome() {
     })
     .join('');
 
+  const run = loadMockRun();
+  const lastMock = S.progress.mocks?.at(-1);
+  const mockCard = `
+    <section class="card">
+      <h2>模試と弱点分析</h2>
+      <p class="muted small">${
+        run ? `解いている途中の模試があります(${run.i} / ${run.parts.reduce((n, p) => n + p.items.length, 0)}問)。` : lastMock ? `前回の模試: ${lastMock.total}点(${md(lastMock.d.slice(0, 10))})` : '本試験と同じ5問構成・100点の模試を解けます。'
+      }</p>
+      <div class="stack"><a class="btn ghost" href="#/mock">模試を解く</a><a class="btn ghost" href="#/weak">弱点分析を見る</a></div>
+    </section>`;
+
   page({
     title: '簿記2級',
     back: null,
-    body: `${reviewCard}${nextCard}<section><h2 class="sec-title">論点一覧</h2>${lists}</section>
+    body: `${reviewCard}${nextCard}${mockCard}<section><h2 class="sec-title">論点一覧</h2>${lists}</section>
       <p class="muted small">出題範囲: 2027年4月以降の日商簿記2級(公式の出題区分表にもとづく)</p>`,
   });
 }
@@ -556,6 +570,8 @@ function renderQuestion() {
   const q = S.questions.get(s.ids[s.i]);
   const t = S.topics.get(q.topic);
   const progress = Math.round((s.i / s.ids.length) * 100);
+  const mockItem = s.kind === 'mock' ? mockItemOf(s.run, q.id) : null;
+  s.shownAt = Date.now();
   const forms = {
     journal: journalForm,
     choice: choiceForm,
@@ -571,8 +587,12 @@ function renderQuestion() {
     body: `
       <div class="qmeta">
         <span>${s.i + 1} / ${s.ids.length}</span>
-        <span class="tag">${q.topic} ${esc(t?.name ?? '')}</span>
-        <span class="stars" aria-label="難易度 ${q.difficulty}">${'★'.repeat(q.difficulty)}${'☆'.repeat(3 - q.difficulty)}</span>
+        ${
+          mockItem
+            ? `<span class="tag">${esc(mockItem.part.label)} ${esc(mockItem.part.theme)}</span><span class="muted small">${mockItem.item.points}点</span>`
+            : `<span class="tag">${q.topic} ${esc(t?.name ?? '')}</span>
+        <span class="stars" aria-label="難易度 ${q.difficulty}">${'★'.repeat(q.difficulty)}${'☆'.repeat(3 - q.difficulty)}</span>`
+        }
         ${q.needs_review ? '<span class="tag warn">要確認</span>' : ''}
       </div>
       <div class="pbar"><div style="width:${progress}%"></div></div>
@@ -580,7 +600,8 @@ function renderQuestion() {
         <div class="prompt">${renderMarkdown(q.prompt).html}</div>
         ${form}
         <p class="form-msg" id="form-msg" role="alert"></p>
-        <button class="btn primary" id="submit" type="button">採点する</button>
+        <button class="btn primary" id="submit" type="button">${s.kind === 'mock' ? '解答して次へ' : '採点する'}</button>
+        ${s.kind === 'mock' ? '<button class="btn ghost" id="skip" type="button">わからないので、とばす(0点)</button><p class="muted small">正解と解説は、最後にまとめて見られます。途中でアプリを閉じても、続きから再開できます。</p>' : ''}
       </section>
       <div id="result"></div>`,
   });
@@ -605,6 +626,7 @@ function renderQuestion() {
   );
   if (q.type === 'slips') wireSlips(q);
   $app.querySelector('#submit').addEventListener('click', () => submit(q));
+  $app.querySelector('#skip')?.addEventListener('click', () => answerMock(q, false));
 }
 
 function formatAmountOnBlur(ev) {
@@ -630,6 +652,10 @@ async function submit(q) {
   }
   msg.textContent = '';
   const res = gradeQuestion(q, answer, S.index);
+  if (S.session.kind === 'mock') {
+    answerMock(q, res.correct);
+    return;
+  }
   record(q, res.correct);
   $app
     .querySelectorAll('.qcard select, .qcard input, .qcard .addrow, .qcard .add-slip, .qcard .slip-del')
@@ -796,8 +822,10 @@ async function toggleRef(q, box) {
 function nextQuestion() {
   const s = S.session;
   s.i++;
-  if (s.i >= s.ids.length) renderSummary();
-  else renderQuestion();
+  if (s.i >= s.ids.length) {
+    if (s.kind === 'mock') finishMock();
+    else renderSummary();
+  } else renderQuestion();
 }
 
 function renderSummary() {
@@ -837,6 +865,194 @@ function renderSummary() {
   };
   $app.querySelector('#retry-all')?.addEventListener('click', () => restart(null));
   $app.querySelector('#retry-wrong')?.addEventListener('click', () => restart(wrong));
+}
+
+// ---------- 模試 ----------
+
+/** 模試の中で、その問題がどの大問の何点の問題か */
+function mockItemOf(run, id) {
+  for (const part of run.parts) {
+    const item = part.items.find((it) => it.id === id);
+    if (item) return { part, item };
+  }
+  return null;
+}
+
+const mockIds = (run) => run.parts.flatMap((p) => p.items.map((it) => it.id));
+const minutes = (ms) => Math.max(1, Math.round(ms / 60000));
+
+function renderMockStart() {
+  const run = loadMockRun();
+  const rows = BLUEPRINT.map(
+    (p) => `<tr><td>${esc(p.label)}</td><td>${esc(p.note)}</td><td class="al-right">${p.count * p.each}点</td></tr>`,
+  ).join('');
+  const history = (S.progress.mocks ?? [])
+    .slice(-5)
+    .reverse()
+    .map((m) => `<li><span>${md(m.d.slice(0, 10))}</span><span><strong>${m.total}点</strong>${m.total >= PASS_LINE ? ' 合格ライン到達' : ''}</span></li>`)
+    .join('');
+  page({
+    title: '模試',
+    back: '#/',
+    body: `
+      <section class="card">
+        <h2>本試験と同じ構成の模試</h2>
+        <p>今ある問題から、本試験(2級)と同じ5問構成・100点満点の模試を毎回つくります。第2問・第3問・第4問(2)・第5問は、本試験のように1つの分野から出題します。合格ラインは${PASS_LINE}点です。</p>
+        <div class="table-wrap"><table class="md-table"><thead><tr><th>問</th><th>内容</th><th class="al-right">配点</th></tr></thead><tbody>${rows}<tr><td>合計</td><td></td><td class="al-right">${fullScore()}点</td></tr></tbody></table></div>
+        <p class="muted small">配点は予備校などで一般に知られているもので、公式の資料では確認できていません(暫定)。時間制限はなく、かかった時間を記録します(本試験は90分)。</p>
+        <div class="stack">
+          ${run ? `<button class="btn primary" id="resume" type="button">続きから解く(${run.i} / ${mockIds(run).length}問)</button>` : ''}
+          <button class="btn ${run ? 'ghost' : 'primary'}" id="new-mock" type="button">${run ? 'やめて新しい模試を始める' : '模試を始める'}</button>
+        </div>
+      </section>
+      ${history ? `<section class="card"><h2>これまでの模試</h2><ul class="mock-hist">${history}</ul></section>` : ''}`,
+  });
+  window.scrollTo(0, 0);
+  $app.querySelector('#resume')?.addEventListener('click', () => {
+    S.session = null;
+    location.hash = '#/mock/run';
+  });
+  $app.querySelector('#new-mock').addEventListener('click', async () => {
+    if (run && !confirm('解いている途中の模試をやめて、新しい模試を始めます。よろしいですか?(途中までの解答の記録は残ります)')) return;
+    try {
+      const byTopic = {};
+      for (const t of mockTopics()) if (S.topics.has(t)) byTopic[t] = await loadQuestions(t);
+      const mock = buildMock(byTopic);
+      saveMockRun({ ...mock, i: 0, results: {}, started: new Date().toISOString(), ms: 0 });
+      S.session = null;
+      location.hash = '#/mock/run';
+    } catch (e) {
+      renderError(e);
+    }
+  });
+}
+
+async function runMock() {
+  const run = loadMockRun();
+  if (!run) {
+    location.hash = '#/mock';
+    return;
+  }
+  for (const t of new Set(run.parts.flatMap((p) => p.items.map((it) => it.topic)))) {
+    if (S.topics.has(t)) await loadQuestions(t);
+  }
+  const ids = mockIds(run);
+  if (!ids.every((x) => S.questions.has(x))) {
+    // 問題が作り直されて見つからないとき(データの版が変わったなど)は、この模試をやめる
+    saveMockRun(null);
+    throw new Error('この模試の問題が見つかりません。お手数ですが、新しい模試を始めてください。');
+  }
+  if (run.i >= ids.length) {
+    finishMock(run);
+    return;
+  }
+  S.session = { kind: 'mock', ids, i: run.i, results: [], title: '模試', back: '#/mock', hash: '#/mock/run', run };
+  renderQuestion();
+}
+
+/** 模試で1問に答えた(とばしたときは correct = false)。正解は見せずに次へ進む */
+function answerMock(q, correct) {
+  const s = S.session;
+  const run = s.run;
+  record(q, correct);
+  run.results[q.id] = correct;
+  run.i = s.i + 1;
+  run.ms = (run.ms ?? 0) + Math.min(Date.now() - (s.shownAt ?? Date.now()), 30 * 60000);
+  saveMockRun(run);
+  nextQuestion();
+}
+
+function finishMock(given) {
+  const run = given ?? S.session.run;
+  const sc = scoreMock(run, run.results);
+  const now = new Date().toISOString();
+  S.progress.mocks ??= [];
+  S.progress.mocks.push({ d: now, total: sc.total, min: minutes(run.ms ?? 0), parts: sc.parts.map((p) => ({ label: p.label, theme: p.theme, score: p.score, max: p.max })) });
+  saveProgress(S.progress);
+  saveMockRun(null);
+  renderMockResult(run, sc);
+}
+
+function renderMockResult(run, sc) {
+  const partRows = sc.parts
+    .map((p) => `<tr><td>${esc(p.label)}</td><td>${esc(p.theme)}</td><td class="al-right">${p.score} / ${p.max}</td></tr>`)
+    .join('');
+  const lists = run.parts
+    .map((p) => {
+      const items = p.items
+        .map((it, k) => {
+          const q = S.questions.get(it.id);
+          const ok = !!run.results[it.id];
+          const head = q ? q.prompt.split('\n')[0] : it.id;
+          const short = head.length > 36 ? `${head.slice(0, 36)}…` : head;
+          return `<li class="${ok ? 'ok' : 'ng'}"><span class="mk ${ok ? 'ok' : 'ng'}">${ok ? '○' : '×'}</span><span>${k + 1}. ${renderInline(short)}<br><a class="small" href="#/quiz/${it.topic}?only=${it.id}">解き直して解説を見る ›</a></span></li>`;
+        })
+        .join('');
+      return `<h3>${esc(p.label)} ${esc(p.theme)}</h3><ul class="sum-list">${items}</ul>`;
+    })
+    .join('');
+  // この模試で間違えた問題の論点(参考書へ)
+  const missed = [...new Set(run.parts.flatMap((p) => p.items.filter((it) => !run.results[it.id]).map((it) => it.topic)))];
+  const missedLinks = missed
+    .map((id) => `<a class="next-topic" href="#/topic/${id}"><span class="tid">${id}</span><span>${esc(S.topics.get(id)?.name ?? '')}</span><span class="chev">›</span></a>`)
+    .join('');
+  page({
+    title: '模試の結果',
+    back: '#/',
+    body: `
+      <section class="card summary">
+        <h2>結果</h2>
+        <p class="big-num">${sc.total}<span>/ ${sc.max}点</span></p>
+        <p>${sc.pass ? '合格ライン(70点)に届きました。' : `合格ライン(70点)まで、あと${PASS_LINE - sc.total}点です。`}かかった時間は約${minutes(run.ms ?? 0)}分(本試験は90分)。</p>
+        <div class="table-wrap"><table class="md-table"><thead><tr><th>問</th><th>分野</th><th class="al-right">点数</th></tr></thead><tbody>${partRows}</tbody></table></div>
+        <p class="muted small">間違えた問題は、1日後・3日後・7日後に「今日の復習」にも出ます。</p>
+      </section>
+      ${missedLinks ? `<section class="card"><h2>見直す論点</h2>${missedLinks}</section>` : ''}
+      <section class="card">${lists}</section>
+      <div class="stack"><a class="btn primary" href="#/mock">もう一度模試を解く</a><a class="btn ghost" href="#/weak">弱点分析を見る</a></div>`,
+  });
+  window.scrollTo(0, 0);
+}
+
+// ---------- 弱点分析 ----------
+
+function renderWeak() {
+  const stats = topicStats(S.progress);
+  const topics = S.manifest.topics.filter((t) => t.questions);
+  const weak = weakTopics(stats, topics, { minAnswered: 3, limit: 3, belowRate: 1 });
+  const all = weakTopics(stats, topics, { minAnswered: 1, limit: topics.length });
+  const untouched = topics.filter((t) => !stats[t.id]);
+  const total = S.progress.attempts.length;
+  const correct = S.progress.attempts.filter((a) => a.c).length;
+  const bar = (r) => `<span class="rate-bar"><span style="width:${Math.round(r * 100)}%"></span></span>`;
+  const weakCards = weak
+    .map(
+      (w) => `<div class="weak-item">
+        <div><span class="tid">${w.id}</span> ${esc(w.name)}</div>
+        <div class="muted small">正答率 ${pct(w.rate)}(${w.answered}回)</div>
+        <div class="stack row"><a class="btn ghost" href="#/topic/${w.id}">参考書</a><a class="btn primary" href="#/quiz/${w.id}">問題を解く</a></div>
+      </div>`,
+    )
+    .join('');
+  const rows = all
+    .map((w) => `<tr><td><a href="#/topic/${w.id}">${w.id} ${esc(w.name)}</a></td><td class="al-right">${pct(w.rate)}${bar(w.rate)}</td><td class="al-right">${w.answered}</td></tr>`)
+    .join('');
+  const untouchedLinks = untouched
+    .map((t) => `<a class="next-topic" href="#/topic/${t.id}"><span class="tid">${t.id}</span><span>${esc(t.name)}</span><span class="chev">›</span></a>`)
+    .join('');
+  page({
+    title: '弱点分析',
+    back: '#/',
+    body: `
+      <section class="card">
+        <h2>次に復習する論点</h2>
+        <p class="muted small">3回以上解いた論点のうち、正答率が低い順です。解答 ${total}回・全体の正答率 ${total ? pct(correct / total) : '―'}。</p>
+        ${weakCards || (all.some((w) => w.answered >= 3) ? '<p>3回以上解いた論点は、すべて全問正解です。まだ解いていない論点に進みましょう。</p>' : '<p class="muted">まだ記録が少ないので、苦手な論点は出せません。問題や模試を解くと、ここに表示されます。</p>')}
+      </section>
+      ${rows ? `<section class="card"><h2>論点ごとの正答率(低い順)</h2><div class="table-wrap"><table class="md-table weak-table"><thead><tr><th>論点</th><th class="al-right">正答率</th><th class="al-right">回</th></tr></thead><tbody>${rows}</tbody></table></div></section>` : ''}
+      ${untouched.length ? `<details class="card untouched"><summary>まだ解いていない論点(${untouched.length})</summary>${untouchedLinks}</details>` : ''}`,
+  });
+  window.scrollTo(0, 0);
 }
 
 // ---------- 記録とバックアップ ----------
@@ -933,6 +1149,9 @@ async function route() {
     if (parts[0] === 'quiz' && parts[1]) return await startQuiz(parts[1], params.get('only'));
     if (parts[0] === 'review') return await startReview();
     if (parts[0] === 'settings') return renderSettings();
+    if (parts[0] === 'mock' && parts[1] === 'run') return await runMock();
+    if (parts[0] === 'mock') return renderMockStart();
+    if (parts[0] === 'weak') return renderWeak();
     renderHome();
     window.scrollTo(0, 0);
   } catch (e) {
