@@ -418,3 +418,17 @@ table.fill-table.tb-big td.tb-blank { min-width: 7.6em; }
 .memo ul, .memo ol { margin: 0; padding-left: 1.3em; }
 .memo li { margin: 4px 0; }
 .memo p { margin: 0; }
+
+/* ---------- 模試と弱点分析 ---------- */
+.mock-hist { list-style: none; padding: 0; margin: 0; }
+.mock-hist li { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); }
+.mock-hist li:first-child { border-top: 0; }
+.weak-item { padding: 10px 0; border-top: 1px solid var(--line); }
+.weak-item:first-of-type { border-top: 0; }
+.stack.row { flex-direction: row; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.stack.row .btn { flex: 1 1 0; }
+.rate-bar { display: block; height: 4px; margin-top: 4px; background: var(--line); border-radius: 2px; overflow: hidden; min-width: 3em; }
+.rate-bar span { display: block; height: 100%; background: var(--primary); }
+.weak-table td:first-child { white-space: normal; }
+.untouched summary { cursor: pointer; font-weight: 600; }
+.untouched .next-topic { margin-top: 8px; }
