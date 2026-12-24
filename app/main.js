@@ -2,7 +2,7 @@
 // 画面: ホーム(#/)、参考書(#/topic/ID)、問題(#/quiz/ID)、復習(#/review)、模試(#/mock・#/mock/run)、弱点分析(#/weak)、記録(#/settings)
 
 import { OPS } from './lib/calc.js';
-import { fmt, parseAmount, yen } from './lib/format.js';
+import { fmt, parseAmount, withUnit } from './lib/format.js';
 import { buildAccountIndex, gradeQuestion, SLIP_KINDS } from './lib/grading.js';
 import { escapeHtml as esc, renderInline, renderMarkdown } from './lib/markdown.js';
 import { BLUEPRINT, buildMock, fullScore, mockTopics, PASS_LINE, scoreMock, weakTopics } from './lib/mock.js';
@@ -726,7 +726,7 @@ async function resultHtml(q, res, answer) {
     parts.push(`<h3>正解</h3>${entryTable(q.answer)}`);
   } else if (q.type === 'numeric') {
     parts.push(
-      `<div class="numres">${res.correct ? '' : `<p>あなたの答え: ${res.value == null ? '―' : yen(res.value)}</p>`}<p>正解: <strong>${yen(q.answer)}</strong></p></div>`,
+      `<div class="numres">${res.correct ? '' : `<p>あなたの答え: ${res.value == null ? '―' : withUnit(res.value, q.unit)}</p>`}<p>正解: <strong>${withUnit(q.answer, q.unit)}</strong></p></div>`,
     );
   } else if (!res.correct && q.type === 'choice') {
     parts.push(`<p>正解: <strong>${renderInline(q.options[q.answer])}</strong></p>`);
@@ -763,7 +763,7 @@ async function resultHtml(q, res, answer) {
               : m.option !== undefined
                 ? renderInline(q.options[m.option])
                 : m.value !== undefined
-                  ? yen(m.value)
+                  ? withUnit(m.value, q.unit)
                   : '';
       return `<li><div class="m-what">${what}</div><div class="m-why">${renderInline(m.why)}</div></li>`;
     };

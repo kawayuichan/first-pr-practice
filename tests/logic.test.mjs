@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, test } from 'node:test';
 import { makeStep, verifyStep } from '../app/lib/calc.js';
-import { fmt, parseAmount, yen } from '../app/lib/format.js';
+import { fmt, parseAmount, yen, withUnit } from '../app/lib/format.js';
 import {
   buildAccountIndex,
   entryNet,
@@ -381,4 +381,11 @@ describe('補助の勘定科目リスト(公式表外)', () => {
       names.add(acc.name);
     }
   });
+});
+
+test('数の問題の答え: 問題の単位で表示する(個数や%に円記号をつけない)', () => {
+  assert.equal(withUnit(1500, '円'), '¥1,500');
+  assert.equal(withUnit(1200, '個'), '1,200個');
+  assert.equal(withUnit(75, '%'), '75%');
+  assert.equal(withUnit(800, '円/時間'), '800円/時間');
 });
