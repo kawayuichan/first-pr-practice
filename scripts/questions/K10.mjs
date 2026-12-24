@@ -11,9 +11,10 @@ export default function build() {
   const questions = [];
 
   // 共通の資料
-  const c = { mp: 150, mq: 4, lr: 1200, vr: 400, fixed: 360000, base: 600 };
+  // 7つの差異・総差異・1個あたりの金額・率は、たがいに違う値にする(取り違えた解き方で正解にならないように。tests/questions.test.mjs で確かめる)
+  const c = { mp: 150, mq: 4, lr: 1400, vr: 400, fixed: 300000, base: 600 };
   const p = { bQty: 200, bProg: 50, done: 1100, eQty: 300, eProg: 40 };
-  const a = { kg: 4900, mPrice: 152, hours: 575, rate: 1180, oh: 593000 };
+  const a = { kg: 4850, mPrice: 152, hours: 570, rate: 1380, oh: 536000 };
   // 標準原価カード(時間は 0.5時間なので「× 5 ÷ 10」で計算する)
   const fr = step('固定費率(固定費予算 ÷ 基準操業度)', 'div', [c.fixed, c.base]);
   const ohr = step('標準配賦率(変動費率 + 固定費率)', 'add', [c.vr, fr.value]);
@@ -180,7 +181,7 @@ export default function build() {
         answer: bv.value,
         calc: [vb, allowed, bv],
         explanation: `予算許容額 = ¥${c.vr} × ${a.hours}時間 + ${yen(c.fixed)} = ${yen(allowed.value)}。実際 ${yen(a.oh)} との差 ${yen(bv.value)} が不利差異。`,
-        mistakes: [{ value: wrong.value, calc: [wb, wa, wrong], why: '予算許容額は、基準操業度ではなく実際の作業時間で計算する。' }],
+        mistakes: [{ value: wrong.value, calc: [wb, wa, wrong], why: '予算許容額は、基準操業度ではなく実際の作業時間で計算する。基準操業度で計算すると、有利差異になってしまう。' }],
         ref: { topic: T, anchor: 'variance' },
       }),
     );
@@ -212,7 +213,7 @@ export default function build() {
         id: 'K10-009',
         topic: T,
         difficulty: 2,
-        prompt: `${data}製造間接費の操業度差異はいくらの不利差異か。`,
+        prompt: `${data}能率差異は変動費と固定費の両方から計算する。製造間接費の操業度差異はいくらの不利差異か。`,
         answer: vv.value,
         calc: [fr, short, vv],
         explanation: `操業度差異 = 固定費率 ×(実際時間 − 基準操業度)。固定費率 ${yen(c.fixed)} ÷ ${c.base}時間 = ¥${fr.value}。¥${fr.value} × ${short.value}時間 = ${yen(vv.value)}(実際が基準より少ないので不利)。`,

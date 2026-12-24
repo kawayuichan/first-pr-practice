@@ -92,11 +92,13 @@ export default function build() {
   }
 
   // 4〜6. 公式法変動予算の差異分析(数値・選択)
+  // 数字の決め方: 変動費率と固定費率を違う額にし、基準操業度の予算との差が予算差異と同じ額にならないようにする
+  // (同じだと、間違った解き方でも正解になってしまう)
   const vRate = 200;
-  const fixed = 300000;
+  const fixed = 450000;
   const base = 1500;
   const act = 1400;
-  const actualCost = 590000;
+  const actualCost = 742000;
   const vPart = step('変動費の予算(変動費率 × 実際操業度)', 'mul', [vRate, act]);
   const allowed = step('予算許容額(変動費の予算 + 固定費)', 'add', [vPart.value, fixed]);
   const budgetVar = step('予算差異(実際発生額 − 予算許容額。不利の額)', 'sub', [actualCost, allowed.value]);
@@ -105,7 +107,12 @@ export default function build() {
   const volVar = step('操業度差異(固定費率 × 不足した時間。不利の額)', 'mul', [fRate.value, short.value]);
   const common = `製造間接費は公式法変動予算で管理している。月間の予算は、変動費率が1時間 ¥${vRate}、固定費が ${yen(fixed)}、基準操業度が ${base.toLocaleString()}時間。当月の実際の操業度は ${act.toLocaleString()}時間、製造間接費の実際発生額は ${yen(actualCost)} だった。`;
   {
-    const wrong = step('誤答: 予算全体との差(実際 − 変動費率 × 基準 − 固定費)', 'sub', [actualCost, vRate * base + fixed]);
+    const vBase = step('誤答: 変動費の予算(変動費率 × 基準操業度)', 'mul', [vRate, base]);
+    const allowedBase = step('誤答: 基準操業度での予算', 'add', [vBase.value, fixed]);
+    const wrong = step('誤答: 基準操業度での予算 − 実際発生額', 'sub', [allowedBase.value, actualCost]);
+    const pRate = step('誤答: 予定配賦率(変動費率 + 固定費率)', 'add', [vRate, fRate.value]);
+    const applied = step('誤答: 予定配賦額(予定配賦率 × 実際操業度)', 'mul', [pRate.value, act]);
+    const wrong2 = step('誤答: 実際発生額 − 予定配賦額', 'sub', [actualCost, applied.value]);
     questions.push(
       numericQ({
         id: 'K05-004',
@@ -115,7 +122,10 @@ export default function build() {
         answer: budgetVar.value,
         calc: [vPart, allowed, budgetVar],
         explanation: `予算許容額は、**実際の操業度** での予算: ¥${vRate} × ${act.toLocaleString()}時間 + ${yen(fixed)} = ${yen(allowed.value)}。実際 ${yen(actualCost)} はこれより ${yen(budgetVar.value)} 多いので不利。`,
-        mistakes: [{ value: wrong.value, calc: [wrong], why: '予算許容額は、基準操業度ではなく実際の操業度で計算する。' }],
+        mistakes: [
+          { value: wrong.value, calc: [vBase, allowedBase, wrong], why: '予算許容額は、基準操業度ではなく実際の操業度で計算する。' },
+          { value: wrong2.value, calc: [fRate, pRate, applied, wrong2], why: '予定配賦額との差は、操業度差異も含む配賦差異の合計。予算差異は、予算許容額と比べる。' },
+        ],
         ref: { topic: T, anchor: 'analysis' },
       }),
     );
@@ -123,6 +133,7 @@ export default function build() {
   {
     const pRate = step('誤答: 予定配賦率(変動費率 + 固定費率)', 'add', [vRate, fRate.value]);
     const wrong = step('誤答: 予定配賦率 × 不足した時間', 'mul', [pRate.value, short.value]);
+    const wrongV = step('誤答: 変動費率 × 不足した時間', 'mul', [vRate, short.value]);
     questions.push(
       numericQ({
         id: 'K05-005',
@@ -132,7 +143,10 @@ export default function build() {
         answer: volVar.value,
         calc: [fRate, short, volVar],
         explanation: `操業度差異 = 固定費率 ×(基準操業度 − 実際操業度)。固定費率は ${yen(fixed)} ÷ ${base.toLocaleString()}時間 = ¥${fRate.value}。¥${fRate.value} × ${short.value}時間 = ${yen(volVar.value)}(実際が基準より少ないので不利)。`,
-        mistakes: [{ value: wrong.value, calc: [pRate, wrong], why: '操業度差異には、予定配賦率全体ではなく固定費率だけを使う。' }],
+        mistakes: [
+          { value: wrong.value, calc: [pRate, wrong], why: '操業度差異には、予定配賦率全体ではなく固定費率だけを使う。' },
+          { value: wrongV.value, calc: [wrongV], why: '操業度差異は、固定費を配賦しきれなかった額。変動費率ではなく固定費率を使う。' },
+        ],
         ref: { topic: T, anchor: 'analysis' },
       }),
     );
