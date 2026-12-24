@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- 自動生成ファイルです。直接編集せず scripts/guide/ を編集して npm run build を実行してください -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>簿記2級 電子記録債権の割引・譲渡と、営業外電子記録債権の仕訳</title>
+  <meta name="description" content="日商簿記2級の電子記録債権。割引と譲渡の仕訳、電子記録債権売却損、営業外電子記録債権・債務を、2027年4月からの範囲に合わせて例題つきで説明します。">
+  <link rel="canonical" href="https://kawayuichan.github.io/first-pr-practice/guide/denshi-kiroku-saiken.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="簿記2級 電子記録債権の割引・譲渡と、営業外電子記録債権の仕訳">
+  <meta property="og:description" content="日商簿記2級の電子記録債権。割引と譲渡の仕訳、電子記録債権売却損、営業外電子記録債権・債務を、2027年4月からの範囲に合わせて例題つきで説明します。">
+  <meta property="og:url" content="https://kawayuichan.github.io/first-pr-practice/guide/denshi-kiroku-saiken.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="theme-color" content="#1f5fbf" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1724" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../app/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../app/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../app/style.css">
+</head>
+<body>
+  <header class="bar"><p class="guide-site"><a href="../">簿記2級 参考書と問題集</a></p><a class="bar-link" href="./">変更点の一覧</a></header>
+  <main class="wrap guide">
+    <h1>簿記2級 電子記録債権の割引・譲渡と、営業外電子記録債権の仕訳</h1>
+    <section class="card guide-changed">
+      <h2>2027年4月から変わったところ</h2>
+      <ul><li>約束手形が出題されなくなり、期日前の割引や譲渡は <strong>電子記録債権</strong> で学ぶ</li><li>本業以外の取引で使う <strong>営業外電子記録債権・営業外電子記録債務</strong> が、区分表にはっきり書かれた</li></ul>
+    </section>
+    <article class="textbook"><h2 id="summary">要点3行</h2>
+<ol><li>電子記録債権は、仕入先への支払いに使う <strong>譲渡</strong> と、銀行に売ってお金にする <strong>割引</strong> ができる。割引で差し引かれる割引料は <strong>電子記録債権売却損</strong>(営業外費用)。</li><li>電子記録債権は <strong>分割</strong> できるので、一部だけを譲渡・割引できる。使った分だけ電子記録債権を減らす。</li><li>固定資産の売買など、商品売買以外の取引で生じたものは <strong>営業外電子記録債権・営業外電子記録債務</strong> にする。その割引の売却損は <strong>営業外電子記録債権売却損</strong>。</li></ol>
+<h2 id="patterns">仕訳パターン</h2>
+<p>発生(電子記録債権 / 売掛金)と期日の決済は、3級(<a href="urikake-credit.html">売掛金・買掛金・電子記録債権</a>)と同じです。ここでは2級で加わる内容を学びます。</p>
+<h3 id="transfer">譲渡</h3>
+<p><strong class="label">例1(譲渡する側)</strong> 仕入先に対する買掛金 ¥300,000 を支払うため、得意先に対する電子記録債権 ¥300,000 を、譲渡記録により仕入先に譲渡した。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>買掛金</td><td class="al-right">300,000</td><td>電子記録債権</td><td class="al-right">300,000</td></tr></tbody></table></div>
+<p><strong class="label">例2(受け取る側)</strong> 例1の仕入先は、売掛金 ¥300,000 の回収として電子記録債権の譲渡を受けた。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>電子記録債権</td><td class="al-right">300,000</td><td>売掛金</td><td class="al-right">300,000</td></tr></tbody></table></div>
+<ul><li>譲渡する側は、持っていた電子記録債権が減る(<strong>電子記録債務は増えない</strong>)</li><li>受け取る側は、売掛金が電子記録債権に変わる</li></ul>
+<h3 id="split">一部の譲渡(分割)</h3>
+<p><strong class="label">例3</strong> 電子記録債権 ¥500,000 のうち ¥200,000 を、買掛金の支払いのため仕入先に譲渡した。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>買掛金</td><td class="al-right">200,000</td><td>電子記録債権</td><td class="al-right">200,000</td></tr></tbody></table></div>
+<p>残りの 300,000 は手元に残り、支払期日に決済されます。</p>
+<h3 id="discount">割引</h3>
+<p><strong class="label">例4</strong> 電子記録債権 ¥400,000 を取引銀行で割り引き、割引料 ¥6,000 を差し引かれた残額が当座預金に入金された。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>当座預金</td><td class="al-right">394,000</td><td>電子記録債権</td><td class="al-right">400,000</td></tr><tr><td>電子記録債権売却損</td><td class="al-right">6,000</td><td></td><td class="al-right"></td></tr></tbody></table></div>
+<ul><li>支払期日より前にお金にする代わりに、銀行に割引料を払う</li><li>債権を売った損なので <strong>電子記録債権売却損</strong>(支払利息ではない)</li><li>入金されるのは、額面から割引料を <strong>差し引いた残り</strong></li></ul>
+<h3 id="days">割引料の日割り計算</h3>
+<p>割引料は「支払期日までの利息」にあたるので、年利率と日数から計算することもあります。</p>
+<p>割引料 = 額面 × 年利率 × 支払期日までの日数 ÷ 365</p>
+<p><strong class="label">例5</strong> 電子記録債権 ¥730,000 を、支払期日の60日前に年利率3%で割り引いた(1年は365日)。</p>
+<ul><li>割引料 = 730,000 × 3% × 60 ÷ 365 = 3,600</li></ul>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>当座預金</td><td class="al-right">726,400</td><td>電子記録債権</td><td class="al-right">730,000</td></tr><tr><td>電子記録債権売却損</td><td class="al-right">3,600</td><td></td><td class="al-right"></td></tr></tbody></table></div>
+<h3 id="nonoperating">営業外電子記録債権・営業外電子記録債務</h3>
+<p>商品売買(本業)以外の取引で、電子記録債権・債務の発生記録をしたものです。3級(<a href="../#/topic/B07">その他の債権債務</a>)の、売掛金と未収入金、買掛金と未払金の区別と同じ考え方です。</p>
+<p><strong class="label">例6(受け取る側)</strong> 備品(取得原価 ¥500,000、減価償却累計額 ¥300,000、間接法)を ¥250,000 で売却し、代金は電子記録債権の発生記録により受け取ることにした。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>備品減価償却累計額</td><td class="al-right">300,000</td><td>備品</td><td class="al-right">500,000</td></tr><tr><td>営業外電子記録債権</td><td class="al-right">250,000</td><td>固定資産売却益</td><td class="al-right">50,000</td></tr></tbody></table></div>
+<p><strong class="label">例7(払う側)</strong> 土地 ¥2,000,000 を購入し、代金は電子記録債務の発生記録を行った。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>土地</td><td class="al-right">2,000,000</td><td>営業外電子記録債務</td><td class="al-right">2,000,000</td></tr></tbody></table></div>
+<p>支払期日の決済は「営業外電子記録債務 / 当座預金」です。</p>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>取引</th><th>受け取る側</th><th>払う側</th></tr></thead><tbody><tr><td>商品売買</td><td>電子記録債権</td><td>電子記録債務</td></tr><tr><td>固定資産の売買など</td><td>営業外電子記録債権</td><td>営業外電子記録債務</td></tr></tbody></table></div>
+<h3 id="nonop-discount">営業外電子記録債権の割引</h3>
+<p><strong class="label">例8</strong> 例6の営業外電子記録債権 ¥250,000 を銀行で割り引き、割引料 ¥2,000 を差し引かれた残額が当座預金に入金された。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>当座預金</td><td class="al-right">248,000</td><td>営業外電子記録債権</td><td class="al-right">250,000</td></tr><tr><td>営業外電子記録債権売却損</td><td class="al-right">2,000</td><td></td><td class="al-right"></td></tr></tbody></table></div>
+<p>(電子記録債権が支払期日に決済されなかったときの処理は、2027年度の区分表では範囲外です。)</p>
+<h2 id="t-account">T勘定・ボックス図</h2>
+<h3 id="t-denshi">電子記録債権の1年間</h3>
+<p>当期に売掛金から ¥900,000 が電子記録債権になり、¥200,000 を譲渡、¥400,000 を割引、¥100,000 が期日に決済されたとします(期首の残高はなし)。</p>
+<p><strong class="label">電子記録債権</strong></p>
+<div class="table-wrap"><table class="md-taccount"><thead><tr><th>借方</th><th>貸方</th></tr></thead><tbody><tr><td>売掛金(発生) 900,000</td><td>買掛金(譲渡) 200,000</td></tr><tr><td></td><td>当座預金など(割引) 400,000</td></tr><tr><td></td><td>当座預金(決済) 100,000</td></tr><tr><td></td><td>次期繰越 200,000</td></tr></tbody></table></div>
+<ul><li>譲渡・割引・決済のどれでも、電子記録債権は <strong>減る</strong></li><li>期末に残るのは、まだ使っていない分だけ</li></ul>
+<h3 id="display">決算書での表示</h3>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>科目</th><th>表示する場所</th></tr></thead><tbody><tr><td>電子記録債権</td><td>貸借対照表の流動資産</td></tr><tr><td>営業外電子記録債権</td><td>貸借対照表の資産(1年以内に決済されるものは流動資産)</td></tr><tr><td>電子記録債権売却損</td><td>損益計算書の営業外費用</td></tr><tr><td>営業外電子記録債権売却損</td><td>損益計算書の営業外費用</td></tr></tbody></table></div>
+<aside class="memo"><div class="memo-title">📌 ここを覚える</div><ul><li>譲渡 = 「<strong>買掛金 / 電子記録債権</strong>」(電子記録債務は増えない)</li><li>割引の割引料は <strong>電子記録債権売却損</strong>(営業外費用)</li><li>日割りの割引料 = <strong>額面 × 年利率 × 日数 ÷ 365</strong></li><li>一部だけ譲渡・割引したら、<strong>使った分だけ</strong> 減らす</li><li>固定資産の売買など → <strong>営業外</strong> 電子記録債権・債務</li></ul></aside>
+<h2 id="traps">引っかけポイント</h2>
+<ol><li>譲渡して買掛金を払っても、電子記録債務は増えない。減るのは手元の <strong>電子記録債権</strong>。</li><li>割引の入金額は額面ではなく、割引料を引いた残り。</li><li>割引料は支払利息ではなく <strong>電子記録債権売却損</strong>。</li><li>一部だけ譲渡・割引したとき、電子記録債権を全額減らさない。</li><li>固定資産の売却代金・購入代金は <strong>営業外</strong> 電子記録債権・債務。営業外電子記録債権の割引は <strong>営業外電子記録債権売却損</strong>。</li><li>日割りの計算を忘れて、1年分の割引料にしない。</li></ol>
+<h2 id="fs">決算書ではここに出る</h2>
+<p>電子記録債権は、売掛金と合わせて貸借対照表の売上債権になります。譲渡・割引した分は手元からなくなるので、貸借対照表には残りません。割引の売却損は営業外費用です。</p>
+<h2 id="check">確認問題</h2>
+<p>答えは、問題をタップすると出ます。</p>
+<details>
+<summary>Q1. 買掛金 ¥100,000 を支払うため、電子記録債権 ¥100,000 を仕入先に譲渡した。仕訳は?</summary>
+<p>買掛金 100,000 / 電子記録債権 100,000。</p>
+</details>
+<details>
+<summary>Q2. 電子記録債権 ¥200,000 を割り引き、割引料 ¥3,000 を差し引かれて当座預金に入金された。当座預金に入る額は?</summary>
+<p>¥197,000(差額の 3,000 は電子記録債権売却損)。</p>
+</details>
+<details>
+<summary>Q3. 車両を売却し、代金について電子記録債権の発生記録をした。使う科目は?</summary>
+<p>営業外電子記録債権(商品売買以外の取引のため)。</p>
+</details></article>
+    <section class="card">
+      <h2>この論点の問題を解く</h2>
+      <p>仕訳を入力すると、その場で採点と解説が出ます。無料・登録なしで使えます。</p>
+      <a class="btn primary" href="../#/topic/C06">電子記録債権の問題を解く</a>
+    </section>
+    <section class="card">
+      <h2>2027年4月から変わる論点</h2>
+      <div class="tlist"><a class="trow" href="./"><span class="tname">変更点の一覧</span><span class="chev">›</span></a><a class="trow" href="lease.html"><span class="tname">リース</span><span class="chev">›</span></a><a class="trow" href="factoring.html"><span class="tname">ファクタリング</span><span class="chev">›</span></a><a class="trow" href="ginko-kanjo-chosei.html"><span class="tname">銀行勘定調整表</span><span class="chev">›</span></a><a class="trow" href="uriage-genka-tairitsu.html"><span class="tname">売上原価対立法</span><span class="chev">›</span></a><a class="trow" href="jokyaku-teiritsuho.html"><span class="tname">固定資産の除却と定率法</span><span class="chev">›</span></a><a class="trow" href="teiritsuho-200.html"><span class="tname">200%定率法</span><span class="chev">›</span></a><a class="trow" href="urikake-credit.html"><span class="tname">売掛金とクレジット</span><span class="chev">›</span></a><a class="trow" href="genkin-yokin.html"><span class="tname">現金・預金</span><span class="chev">›</span></a></div>
+    </section>
+    <footer class="muted small">
+      <p>出題範囲は、日本商工会議所の <a href="https://www.kentei.ne.jp/bookkeeping/exam-list" target="_blank" rel="noopener">2027年度適用の出題区分表</a> にもとづいています。例題と文章はすべてオリジナルです。このサイトは日本商工会議所とは関係ありません。</p>
+      <p>更新日: 2026年12月25日</p>
+    </footer>
+  </main>
+</body>
+</html>

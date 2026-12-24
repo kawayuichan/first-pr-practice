@@ -1,0 +1,96 @@
+<!doctype html>
+<!-- 自動生成ファイルです。直接編集せず scripts/guide/ を編集して npm run build を実行してください -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>簿記2級 ファクタリングの仕訳(2027年4月から新しく加わる論点)</title>
+  <meta name="description" content="2027年4月から日商簿記2級に加わるファクタリング(売掛債権の譲渡)。3社間と2社間の仕訳のちがい、売掛債権売却損の計算を、例題つきで説明します。">
+  <link rel="canonical" href="https://kawayuichan.github.io/first-pr-practice/guide/factoring.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="簿記2級 ファクタリングの仕訳(2027年4月から新しく加わる論点)">
+  <meta property="og:description" content="2027年4月から日商簿記2級に加わるファクタリング(売掛債権の譲渡)。3社間と2社間の仕訳のちがい、売掛債権売却損の計算を、例題つきで説明します。">
+  <meta property="og:url" content="https://kawayuichan.github.io/first-pr-practice/guide/factoring.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="theme-color" content="#1f5fbf" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1724" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../app/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../app/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../app/style.css">
+</head>
+<body>
+  <header class="bar"><p class="guide-site"><a href="../">簿記2級 参考書と問題集</a></p><a class="bar-link" href="./">変更点の一覧</a></header>
+  <main class="wrap guide">
+    <h1>簿記2級 ファクタリングの仕訳(2027年4月から新しく加わる論点)</h1>
+    <section class="card guide-changed">
+      <h2>2027年4月から変わったところ</h2>
+      <ul><li><strong>ファクタリング</strong>(売掛債権の譲渡)が、2級に新しく加わる</li><li>2級で出るのは、買い取ってもらう形(2社間・3社間)の簡単なものだけ。科目は <strong>売掛債権売却損</strong></li></ul>
+    </section>
+    <article class="textbook"><h2 id="summary">要点3行</h2>
+<ol><li><strong>ファクタリング</strong> は、売掛金を支払期日より前にファクタリング会社に売って、お金にすること。差し引かれる手数料は <strong>売掛債権売却損</strong>。</li><li><strong>3社間</strong> は得意先も承認していて、得意先は期日にファクタリング会社へ直接払う。<strong>2社間</strong> は得意先に知らせないので、得意先は当社に払い、当社がそのお金をファクタリング会社に渡す(預かっている間は <strong>預り金</strong>)。</li><li>2級は、ファクタリング会社が売掛金を買い取る形(買取型)の簡易な問題だけ。2社間は <strong>債権譲渡登記が済んだ</strong> 場合を考える。</li></ol>
+<h2 id="patterns">仕訳パターン</h2>
+<h3 id="three">3社間ファクタリング</h3>
+<p>当社・得意先・ファクタリング会社の3社で合意する形です。</p>
+<p><strong class="label">例1</strong> 得意先A社に対する売掛金 ¥400,000 を、A社の承認を得てファクタリング会社に譲渡した。手数料4%を差し引かれた手取額が、普通預金口座に振り込まれた。</p>
+<ul><li>手数料 = 400,000 × 4% = 16,000</li><li>手取額 = 400,000 − 16,000 = 384,000</li></ul>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>普通預金</td><td class="al-right">384,000</td><td>売掛金</td><td class="al-right">400,000</td></tr><tr><td>売掛債権売却損</td><td class="al-right">16,000</td><td></td><td class="al-right"></td></tr></tbody></table></div>
+<p><strong class="label">例2</strong> 支払期日に、A社はファクタリング会社に代金を支払った。</p>
+<p>仕訳なし。売掛金はもう譲渡しているので、当社は関係しません。</p>
+<h3 id="two">2社間ファクタリング</h3>
+<p>当社とファクタリング会社の2社だけで契約する形です。得意先には知らせません。</p>
+<p><strong class="label">例3</strong> 得意先B社に対する売掛金 ¥500,000 を、ファクタリング会社に譲渡する2社間ファクタリング契約を結んだ(債権譲渡登記済み)。手数料6%を差し引かれた手取額が、普通預金口座に振り込まれた。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>普通預金</td><td class="al-right">470,000</td><td>売掛金</td><td class="al-right">500,000</td></tr><tr><td>売掛債権売却損</td><td class="al-right">30,000</td><td></td><td class="al-right"></td></tr></tbody></table></div>
+<p><strong class="label">例4</strong> 支払期日に、B社から当社の普通預金口座に ¥500,000 が振り込まれた。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>普通預金</td><td class="al-right">500,000</td><td>預り金</td><td class="al-right">500,000</td></tr></tbody></table></div>
+<p><strong class="label">例5</strong> 例4で受け取った ¥500,000 を、普通預金口座からファクタリング会社に支払った。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>預り金</td><td class="al-right">500,000</td><td>普通預金</td><td class="al-right">500,000</td></tr></tbody></table></div>
+<ul><li>B社は譲渡を知らないので、いつもどおり当社に払う</li><li>売掛金は例3で譲渡済み。入金は売掛金の回収ではなく、ファクタリング会社に渡すお金を <strong>預かっている</strong> だけ</li><li><strong>債権譲渡登記</strong> は、売掛金を譲渡したことを公的に登記すること。2級では登記済みとして、契約のときに売掛金を減らす</li></ul>
+<h3 id="compare">2社間と3社間の違い</h3>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>項目</th><th>3社間</th><th>2社間</th></tr></thead><tbody><tr><td>得意先の承認</td><td>あり</td><td>なし(知らせない)</td></tr><tr><td>得意先が払う相手</td><td>ファクタリング会社</td><td>当社</td></tr><tr><td>期日の当社の仕訳</td><td>なし</td><td>預り金で受け取り、渡す</td></tr></tbody></table></div>
+<h3 id="vs-discount">電子記録債権の割引との違い</h3>
+<p>どちらも「債権を期日より前に売って、差し引かれた分が損になる」取引ですが、科目が違います。</p>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>項目</th><th>電子記録債権の割引(<a href="denshi-kiroku-saiken.html">電子記録債権(2級)</a>)</th><th>ファクタリング</th></tr></thead><tbody><tr><td>売る債権</td><td>電子記録債権</td><td>売掛金</td></tr><tr><td>売る相手</td><td>銀行など</td><td>ファクタリング会社</td></tr><tr><td>差し引かれた分</td><td>電子記録債権売却損</td><td>売掛債権売却損</td></tr></tbody></table></div>
+<p>どちらの売却損も、損益計算書では <strong>営業外費用</strong> に表示します。</p>
+<h2 id="t-account">T勘定・ボックス図</h2>
+<h3 id="net">手取額の図</h3>
+<p>例3の売掛金 ¥500,000 は、次のように分かれます。</p>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>売掛金 500,000 の内訳</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>手取額(普通預金に入る)</td><td class="al-right">470,000</td></tr><tr><td>手数料(売掛債権売却損)</td><td class="al-right">30,000</td></tr></tbody></table></div>
+<h3 id="t-deposit">2社間の預り金</h3>
+<p>例4・例5の預り金は、受け取って渡すだけなので、最後は残高がゼロになります。</p>
+<p><strong class="label">預り金</strong></p>
+<div class="table-wrap"><table class="md-taccount"><thead><tr><th>借方</th><th>貸方</th></tr></thead><tbody><tr><td>普通預金(ファクタリング会社へ) 500,000</td><td>普通預金(B社から) 500,000</td></tr></tbody></table></div>
+<aside class="memo"><div class="memo-title">📌 ここを覚える</div><ul><li>ファクタリングの手数料は <strong>売掛債権売却損</strong></li><li>手取額 = <strong>売掛金 − 手数料</strong></li><li>3社間:期日に得意先はファクタリング会社へ払う → 当社は <strong>仕訳なし</strong></li><li>2社間:得意先から受け取ったお金は <strong>預り金</strong>(売掛金ではない)</li><li>電子記録債権の割引は <strong>電子記録債権売却損</strong>、売掛金の譲渡は <strong>売掛債権売却損</strong></li></ul></aside>
+<h2 id="traps">引っかけポイント</h2>
+<ol><li>手数料は支払手数料ではなく <strong>売掛債権売却損</strong>(売掛金を売った損)。</li><li>2社間で得意先から入金されても、売掛金は減らさない(契約のときに減らし済み)。<strong>預り金</strong> にする。</li><li>3社間では、期日に得意先が支払っても、当社は仕訳しない。</li><li>普通預金に入る手取額は、売掛金から手数料を引いた額。</li><li>電子記録債権の割引(電子記録債権売却損)と、科目を取り違えない。</li></ol>
+<h2 id="fs">決算書ではここに出る</h2>
+<p>譲渡した売掛金は、貸借対照表から消えます。売掛債権売却損は、損益計算書の営業外費用です。</p>
+<h2 id="check">確認問題</h2>
+<p>答えは、問題をタップすると出ます。</p>
+<details>
+<summary>Q1. 売掛金 ¥300,000 を、手数料5%でファクタリング会社に譲渡した。手取額は?</summary>
+<p>¥285,000(手数料 15,000 は売掛債権売却損)。</p>
+</details>
+<details>
+<summary>Q2. 2社間ファクタリングで、期日に得意先から当社に入金があった。貸方の科目は?</summary>
+<p>預り金(売掛金は譲渡済みで、ファクタリング会社に渡すお金を預かっているため)。</p>
+</details>
+<details>
+<summary>Q3. 3社間ファクタリングで、期日に得意先がファクタリング会社に支払った。当社の仕訳は?</summary>
+<p>仕訳なし。</p>
+</details></article>
+    <section class="card">
+      <h2>この論点の問題を解く</h2>
+      <p>仕訳を入力すると、その場で採点と解説が出ます。無料・登録なしで使えます。</p>
+      <a class="btn primary" href="../#/topic/C07">ファクタリングの問題を解く</a>
+    </section>
+    <section class="card">
+      <h2>2027年4月から変わる論点</h2>
+      <div class="tlist"><a class="trow" href="./"><span class="tname">変更点の一覧</span><span class="chev">›</span></a><a class="trow" href="lease.html"><span class="tname">リース</span><span class="chev">›</span></a><a class="trow" href="denshi-kiroku-saiken.html"><span class="tname">電子記録債権</span><span class="chev">›</span></a><a class="trow" href="ginko-kanjo-chosei.html"><span class="tname">銀行勘定調整表</span><span class="chev">›</span></a><a class="trow" href="uriage-genka-tairitsu.html"><span class="tname">売上原価対立法</span><span class="chev">›</span></a><a class="trow" href="jokyaku-teiritsuho.html"><span class="tname">固定資産の除却と定率法</span><span class="chev">›</span></a><a class="trow" href="teiritsuho-200.html"><span class="tname">200%定率法</span><span class="chev">›</span></a><a class="trow" href="urikake-credit.html"><span class="tname">売掛金とクレジット</span><span class="chev">›</span></a><a class="trow" href="genkin-yokin.html"><span class="tname">現金・預金</span><span class="chev">›</span></a></div>
+    </section>
+    <footer class="muted small">
+      <p>出題範囲は、日本商工会議所の <a href="https://www.kentei.ne.jp/bookkeeping/exam-list" target="_blank" rel="noopener">2027年度適用の出題区分表</a> にもとづいています。例題と文章はすべてオリジナルです。このサイトは日本商工会議所とは関係ありません。</p>
+      <p>更新日: 2026年12月25日</p>
+    </footer>
+  </main>
+</body>
+</html>

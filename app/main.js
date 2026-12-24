@@ -222,7 +222,7 @@ function renderHome() {
     title: '簿記2級',
     back: null,
     body: `${reviewCard}${nextCard}${mockCard}<section><h2 class="sec-title">論点一覧</h2>${lists}</section>
-      <p class="muted small">出題範囲: 2027年4月以降の日商簿記2級(公式の出題区分表にもとづく)</p>`,
+      <p class="muted small">出題範囲: 2027年4月以降の日商簿記2級(公式の出題区分表にもとづく)。<a href="guide/">2027年4月から変わるところ</a></p>`,
   });
 }
 

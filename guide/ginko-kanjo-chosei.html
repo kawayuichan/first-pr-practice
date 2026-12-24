@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- 自動生成ファイルです。直接編集せず scripts/guide/ を編集して npm run build を実行してください -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>簿記2級 銀行勘定調整表の作り方(小切手が出ない2027年4月からの範囲)</title>
+  <meta name="description" content="日商簿記2級の銀行勘定調整表。帳簿と銀行の残高がずれる理由と、仕訳がいるもの・いらないものの分け方を、2027年4月からの範囲に合わせて説明します。">
+  <link rel="canonical" href="https://kawayuichan.github.io/first-pr-practice/guide/ginko-kanjo-chosei.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="簿記2級 銀行勘定調整表の作り方(小切手が出ない2027年4月からの範囲)">
+  <meta property="og:description" content="日商簿記2級の銀行勘定調整表。帳簿と銀行の残高がずれる理由と、仕訳がいるもの・いらないものの分け方を、2027年4月からの範囲に合わせて説明します。">
+  <meta property="og:url" content="https://kawayuichan.github.io/first-pr-practice/guide/ginko-kanjo-chosei.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="theme-color" content="#1f5fbf" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1724" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../app/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../app/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../app/style.css">
+</head>
+<body>
+  <header class="bar"><p class="guide-site"><a href="../">簿記2級 参考書と問題集</a></p><a class="bar-link" href="./">変更点の一覧</a></header>
+  <main class="wrap guide">
+    <h1>簿記2級 銀行勘定調整表の作り方(小切手が出ない2027年4月からの範囲)</h1>
+    <section class="card guide-changed">
+      <h2>2027年4月から変わったところ</h2>
+      <ul><li>小切手が出題されなくなる。前は小切手によるずれが中心だった</li><li>このサイトでは、振込み・引落し・預入れによるずれで説明する</li></ul>
+    </section>
+    <article class="textbook"><h2 id="summary">要点3行</h2>
+<ol><li>決算日の当座預金の残高は、会社の帳簿と <strong>銀行の残高証明書</strong> で一致しないことがある。2つの残高を突き合わせて、ずれの原因を示す表が <strong>銀行勘定調整表</strong>。</li><li>原因は、<strong>会社側</strong> を直すもの(連絡未通知・誤記入)と、銀行の記録が遅れているだけの <strong>銀行側</strong> のもの(時間外預入など)に分かれる。<strong>仕訳が必要なのは会社側だけ</strong>。</li><li>2級の中心は <strong>両者区分調整法</strong>。会社の残高と銀行の残高をそれぞれ直して、同じ「正しい残高」にそろえる。貸借対照表には、この正しい残高を書く。</li></ol>
+<h2 id="patterns">仕訳パターン</h2>
+<p>決算日に、銀行から <strong>残高証明書</strong>(その日の預金の残高を銀行が証明する書類)を取り寄せ、当座預金勘定の残高と比べます。</p>
+<blockquote><p>旧基準では小切手による不一致が中心でしたが、2027年度から小切手は範囲外です。このアプリでは、振込・引落し・預入による不一致を扱います。</p></blockquote>
+<h3 id="causes">不一致の原因</h3>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>原因</th><th>直す側</th><th>仕訳</th></tr></thead><tbody><tr><td>連絡未通知</td><td>会社</td><td>必要</td></tr><tr><td>誤記入</td><td>会社</td><td>必要</td></tr><tr><td>時間外預入</td><td>銀行</td><td>不要</td></tr><tr><td>振込の未処理</td><td>銀行</td><td>不要</td></tr></tbody></table></div>
+<ul><li>会社側: 会社の帳簿に記録漏れや間違いがある → 帳簿を直す(仕訳する)</li><li>銀行側: 会社の帳簿は正しく、銀行の記録が遅れているだけ → 仕訳しない</li></ul>
+<h3 id="unnotified">連絡未通知</h3>
+<p>銀行では入金・引落しが済んでいるのに、会社に連絡が届かず、帳簿に記録していないものです。</p>
+<p><strong class="label">例1</strong> 得意先から売掛金 ¥60,000 が当座預金に振り込まれていたが、連絡が届いていなかった。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>当座預金</td><td class="al-right">60,000</td><td>売掛金</td><td class="al-right">60,000</td></tr></tbody></table></div>
+<p><strong class="label">例2</strong> 電気料金 ¥18,000 が当座預金から引き落とされていたが、連絡が届いていなかった。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>水道光熱費</td><td class="al-right">18,000</td><td>当座預金</td><td class="al-right">18,000</td></tr></tbody></table></div>
+<h3 id="error">誤記入</h3>
+<p>会社が帳簿に間違った金額を書いたものです。<strong>正しい金額との差額</strong> だけを直します。</p>
+<p><strong class="label">例3</strong> 買掛金の支払い(振込)¥43,000 を、帳簿に ¥34,000 と記入していた。</p>
+<ul><li>書いた仕訳: 買掛金 34,000 / 当座預金 34,000</li><li>正しい仕訳: 買掛金 43,000 / 当座預金 43,000</li><li>差額 9,000 だけ、当座預金をさらに減らす</li></ul>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>買掛金</td><td class="al-right">9,000</td><td>当座預金</td><td class="al-right">9,000</td></tr></tbody></table></div>
+<p>入金を出金と <strong>逆に</strong> 書いたときは、間違いを取り消す分と正しく書く分で、<strong>金額の2倍</strong> を直します(入金 ¥25,000 を出金と書いた → 当座預金を 50,000 増やす)。</p>
+<h3 id="after-hours">時間外預入</h3>
+<p><strong class="label">例4</strong> 決算日に現金 ¥50,000 を当座預金に預け入れたが、銀行の営業時間が終わったあとだったため、銀行では翌日の入金として扱われた。</p>
+<p>仕訳なし。会社の帳簿は正しく、銀行の記録が1日遅れているだけです。銀行勘定調整表で <strong>銀行の残高に加算</strong> します。</p>
+<h3 id="transfer">振込の未処理</h3>
+<p><strong class="label">例5</strong> 決算日に、買掛金 ¥70,000 を支払う振込の手続きをして帳簿に記入したが、受付時間を過ぎていたため、銀行の処理は翌営業日になった。</p>
+<p>仕訳なし。銀行の残高にはまだ引落しが入っていないので、銀行勘定調整表で <strong>銀行の残高から減算</strong> します。</p>
+<p>(公式の資料には、2027年度からの不一致の原因の例が書かれていません。振込の未処理は、このアプリで考えた例です。試験での扱いがわかったら見直します。)</p>
+<h3 id="both">両者区分調整法</h3>
+<p>例1〜例5 をまとめます。決算日の当座預金勘定の残高は ¥400,000、銀行の残高証明書の残高は ¥453,000 でした。</p>
+<p><strong class="label">会社側</strong>(仕訳する)</p>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>項目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>当座預金勘定の残高</td><td class="al-right">400,000</td></tr><tr><td>加算: 例1 売掛金の入金</td><td class="al-right">60,000</td></tr><tr><td>減算: 例2 電気料金</td><td class="al-right">18,000</td></tr><tr><td>減算: 例3 誤記入</td><td class="al-right">9,000</td></tr><tr><td>正しい残高</td><td class="al-right">433,000</td></tr></tbody></table></div>
+<p><strong class="label">銀行側</strong>(仕訳しない)</p>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>項目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>残高証明書の残高</td><td class="al-right">453,000</td></tr><tr><td>加算: 例4 時間外預入</td><td class="al-right">50,000</td></tr><tr><td>減算: 例5 振込の未処理</td><td class="al-right">70,000</td></tr><tr><td>正しい残高</td><td class="al-right">433,000</td></tr></tbody></table></div>
+<p>両方が同じ <strong>正しい残高</strong> になれば、原因はすべて見つかったことになります。会社側の例1〜例3 を仕訳すると、当座預金勘定の残高も正しい残高になります。</p>
+<h3 id="other-methods">企業残高基準法・銀行残高基準法</h3>
+<p>片方の残高から出発して、もう片方の残高に合わせる作り方です。</p>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>作り方</th><th>出発</th><th>合わせる先</th></tr></thead><tbody><tr><td>企業残高基準法</td><td>会社の残高</td><td>銀行の残高</td></tr><tr><td>銀行残高基準法</td><td>銀行の残高</td><td>会社の残高</td></tr></tbody></table></div>
+<p>ポイントは、<strong>相手側の項目は加算・減算を逆にする</strong> ことです。例1〜例5 を企業残高基準法で書くと、次のようになります。</p>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>項目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>当座預金勘定の残高</td><td class="al-right">400,000</td></tr><tr><td>加算: 例1 売掛金の入金</td><td class="al-right">60,000</td></tr><tr><td>加算: 例5 振込の未処理</td><td class="al-right">70,000</td></tr><tr><td>減算: 例2 電気料金</td><td class="al-right">18,000</td></tr><tr><td>減算: 例3 誤記入</td><td class="al-right">9,000</td></tr><tr><td>減算: 例4 時間外預入</td><td class="al-right">50,000</td></tr><tr><td>残高証明書の残高</td><td class="al-right">453,000</td></tr></tbody></table></div>
+<ul><li>例4 の時間外預入は、会社の残高には入っているが、銀行の残高にはまだ入っていない → 銀行の残高に合わせるには <strong>減算</strong></li><li>銀行残高基準法は、この表を逆向きにたどる(銀行側の項目はそのまま、会社側の項目は加算・減算を逆にする)</li></ul>
+<h2 id="t-account">T勘定・ボックス図</h2>
+<h3 id="t-bank">当座預金勘定の修正</h3>
+<p>例1〜例3 の仕訳を当座預金勘定に書くと、残高が正しい残高になります。</p>
+<p><strong class="label">当座預金</strong></p>
+<div class="table-wrap"><table class="md-taccount"><thead><tr><th>借方</th><th>貸方</th></tr></thead><tbody><tr><td>修正前の残高 400,000</td><td>例2 水道光熱費 18,000</td></tr><tr><td>例1 売掛金 60,000</td><td>例3 買掛金 9,000</td></tr><tr><td></td><td>正しい残高 433,000</td></tr></tbody></table></div>
+<h3 id="relation">3つの残高の関係</h3>
+<ul><li>会社の残高 400,000 → 会社側を直す(+60,000、−18,000、−9,000)→ <strong>正しい残高 433,000</strong></li><li>銀行の残高 453,000 → 銀行側を直す(+50,000、−70,000)→ <strong>正しい残高 433,000</strong></li></ul>
+<aside class="memo"><div class="memo-title">📌 ここを覚える</div><ul><li>仕訳が必要なのは <strong>会社側</strong>(連絡未通知・誤記入)だけ</li><li>時間外預入は <strong>銀行の残高に加算</strong>、仕訳なし</li><li>誤記入は <strong>正しい金額との差額</strong> だけ直す</li><li>両者区分調整法は、両方を <strong>正しい残高</strong> にそろえる</li><li>企業残高基準法・銀行残高基準法では、相手側の項目の <strong>加算・減算を逆</strong> にする</li></ul></aside>
+<h2 id="traps">引っかけポイント</h2>
+<ol><li>時間外預入・振込の未処理には仕訳をしない(会社の帳簿は正しい)。</li><li>誤記入は、書いた金額ではなく <strong>差額</strong> を直す。入金と出金を逆に書いたときは <strong>2倍</strong>。</li><li>連絡未通知の引落しは、相手の科目(水道光熱費・電子記録債務など)も忘れずに書く。</li><li>貸借対照表の当座預金は、残高証明書の金額でも、修正前の帳簿の金額でもなく、<strong>正しい残高</strong>。</li><li>企業残高基準法では、時間外預入は <strong>減算</strong>(両者区分調整法の「銀行に加算」と逆)。</li></ol>
+<h2 id="fs">決算書ではここに出る</h2>
+<p>貸借対照表の「現金及び預金」には、銀行勘定調整表で確かめた正しい残高が入ります。</p>
+<h2 id="check">確認問題</h2>
+<p>答えは、問題をタップすると出ます。</p>
+<details>
+<summary>Q1. 両者区分調整法で、時間外預入はどちらの残高に加算・減算する?</summary>
+<p>銀行の残高に加算する。仕訳はしない(会社の帳簿は正しい)。</p>
+</details>
+<details>
+<summary>Q2. 通信費の支払い ¥12,000 を、帳簿に ¥21,000 と記入していた。修正の仕訳は?</summary>
+<p>当座預金 9,000 / 通信費 9,000(多く減らしすぎた差額を戻す)。</p>
+</details>
+<details>
+<summary>Q3. 当座預金勘定の残高 ¥300,000。原因は、売掛金の入金 ¥20,000 の連絡未通知だけ。正しい残高は?</summary>
+<p>¥320,000(会社側に加算)。</p>
+</details></article>
+    <section class="card">
+      <h2>この論点の問題を解く</h2>
+      <p>仕訳を入力すると、その場で採点と解説が出ます。無料・登録なしで使えます。</p>
+      <a class="btn primary" href="../#/topic/C05">銀行勘定調整表の問題を解く</a>
+    </section>
+    <section class="card">
+      <h2>2027年4月から変わる論点</h2>
+      <div class="tlist"><a class="trow" href="./"><span class="tname">変更点の一覧</span><span class="chev">›</span></a><a class="trow" href="lease.html"><span class="tname">リース</span><span class="chev">›</span></a><a class="trow" href="factoring.html"><span class="tname">ファクタリング</span><span class="chev">›</span></a><a class="trow" href="denshi-kiroku-saiken.html"><span class="tname">電子記録債権</span><span class="chev">›</span></a><a class="trow" href="uriage-genka-tairitsu.html"><span class="tname">売上原価対立法</span><span class="chev">›</span></a><a class="trow" href="jokyaku-teiritsuho.html"><span class="tname">固定資産の除却と定率法</span><span class="chev">›</span></a><a class="trow" href="teiritsuho-200.html"><span class="tname">200%定率法</span><span class="chev">›</span></a><a class="trow" href="urikake-credit.html"><span class="tname">売掛金とクレジット</span><span class="chev">›</span></a><a class="trow" href="genkin-yokin.html"><span class="tname">現金・預金</span><span class="chev">›</span></a></div>
+    </section>
+    <footer class="muted small">
+      <p>出題範囲は、日本商工会議所の <a href="https://www.kentei.ne.jp/bookkeeping/exam-list" target="_blank" rel="noopener">2027年度適用の出題区分表</a> にもとづいています。例題と文章はすべてオリジナルです。このサイトは日本商工会議所とは関係ありません。</p>
+      <p>更新日: 2026年12月25日</p>
+    </footer>
+  </main>
+</body>
+</html>

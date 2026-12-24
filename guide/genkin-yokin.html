@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- 自動生成ファイルです。直接編集せず scripts/guide/ を編集して npm run build を実行してください -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>簿記3級・2級 現金・普通預金・当座預金の仕訳(小切手が出ない新しい範囲)</title>
+  <meta name="description" content="現金過不足・普通預金・当座預金・当座借越・小口現金の仕訳。小切手が出題されなくなる2027年4月からの日商簿記の範囲に合わせて、例題つきで説明します。">
+  <link rel="canonical" href="https://kawayuichan.github.io/first-pr-practice/guide/genkin-yokin.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="簿記3級・2級 現金・普通預金・当座預金の仕訳(小切手が出ない新しい範囲)">
+  <meta property="og:description" content="現金過不足・普通預金・当座預金・当座借越・小口現金の仕訳。小切手が出題されなくなる2027年4月からの日商簿記の範囲に合わせて、例題つきで説明します。">
+  <meta property="og:url" content="https://kawayuichan.github.io/first-pr-practice/guide/genkin-yokin.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="theme-color" content="#1f5fbf" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1724" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../app/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../app/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../app/style.css">
+</head>
+<body>
+  <header class="bar"><p class="guide-site"><a href="../">簿記2級 参考書と問題集</a></p><a class="bar-link" href="./">変更点の一覧</a></header>
+  <main class="wrap guide">
+    <h1>簿記3級・2級 現金・普通預金・当座預金の仕訳(小切手が出ない新しい範囲)</h1>
+    <section class="card guide-changed">
+      <h2>2027年4月から変わったところ</h2>
+      <ul><li>小切手が出題されなくなり、支払いや受取りは <strong>預金口座の振込み・引落し</strong> で行う</li><li><strong>普通預金</strong> が区分表にはっきり書かれた。いくつかの口座の管理を含む</li></ul>
+    </section>
+    <article class="textbook"><h2 id="summary">要点3行</h2>
+<ol><li>帳簿の現金と実際の現金が合わないときは、いったん <strong>現金過不足</strong> で実際の額に合わせ、原因がわかったら正しい科目へ、決算まで不明なら <strong>雑損・雑益</strong> にする。</li><li>預金は普通・当座・定期の種類ごとに、口座が複数あれば <strong>口座ごと</strong> に勘定を分けて記録できる。当座預金がマイナス(当座借越)のまま決算を迎えたら <strong>負債(当座借越)</strong> に振り替える。</li><li>小口現金は「一定額を先に渡し、使った分だけ補給する」(定額資金前渡法)。報告を受けたら使った費用を計上し、同じ額を補給する。</li></ol>
+<h2 id="patterns">仕訳パターン</h2>
+<h3 id="cash">現金とは</h3>
+<p>簿記の「現金」は、紙幣・硬貨と、すぐにお金に換えられる書類(通貨代用証券。郵便為替証書など)です。</p>
+<blockquote><p>旧基準では他人が振り出した小切手も現金でしたが、2027年度から小切手は範囲外です。通貨代用証券がどう出題されるかは公式資料に書かれていないので、このアプリでは問題にしません。</p></blockquote>
+<h3 id="over-short">現金過不足</h3>
+<p><strong class="label">例1</strong> 現金の帳簿残高は ¥50,000 だが、数えると ¥47,000 しかなかった。(実際の額に合わせて、帳簿の現金を減らす)</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>現金過不足</td><td class="al-right">3,000</td><td>現金</td><td class="al-right">3,000</td></tr></tbody></table></div>
+<p><strong class="label">例2</strong> そのうち ¥2,000 は、交通費の記入漏れだとわかった。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>旅費交通費</td><td class="al-right">2,000</td><td>現金過不足</td><td class="al-right">2,000</td></tr></tbody></table></div>
+<p><strong class="label">例3</strong> 決算になっても、残りの原因はわからなかった。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>雑損</td><td class="al-right">1,000</td><td>現金過不足</td><td class="al-right">1,000</td></tr></tbody></table></div>
+<p>実際の現金のほうが <strong>多かった</strong> ときは左右が逆になり(現金 / 現金過不足)、決算で原因不明なら <strong>雑益</strong> にします。</p>
+<h3 id="deposits">預金と口座ごとの勘定</h3>
+<p>普通預金・当座預金・定期預金は、どれも資産です。口座が複数あるときは「普通預金A銀行」「当座預金B銀行」のように、<strong>口座ごとに勘定を分けて</strong> 管理できます。</p>
+<p><strong class="label">例4</strong> A銀行の普通預金口座から、B銀行の当座預金口座へ ¥100,000 を振り替えた。振込手数料 ¥300 は、A銀行の普通預金口座から引き落とされた。(口座ごとに勘定を設定している)</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>当座預金B銀行</td><td class="al-right">100,000</td><td>普通預金A銀行</td><td class="al-right">100,300</td></tr><tr><td>支払手数料</td><td class="al-right">300</td><td></td><td class="al-right"></td></tr></tbody></table></div>
+<p><strong class="label">例5</strong> 普通預金から定期預金へ ¥200,000 を預け入れた。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>定期預金</td><td class="al-right">200,000</td><td>普通預金</td><td class="al-right">200,000</td></tr></tbody></table></div>
+<h3 id="overdraft">当座借越</h3>
+<p>銀行と <strong>当座借越契約</strong> を結んでいると、当座預金の残高を超える引落しも、限度額までは支払われます。期中は当座預金勘定のまま記録するので、当座預金勘定が <strong>貸方残高(マイナス)</strong> になることがあります。</p>
+<p><strong class="label">例6</strong> 決算で、当座預金勘定が ¥60,000 の貸方残高だった。(当座借越の状態)</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>当座預金</td><td class="al-right">60,000</td><td>当座借越</td><td class="al-right">60,000</td></tr></tbody></table></div>
+<p>当座借越は、銀行から一時的に借りている状態なので <strong>負債</strong> です(借入金でもよい)。次の期首には、逆の仕訳で当座預金に戻します(再振替)。</p>
+<h3 id="petty">小口現金(定額資金前渡法)</h3>
+<p>日々の小さな支払いのために、小口係(担当者)に一定額を渡しておき、使った分だけあとで補給します。</p>
+<p><strong class="label">例7</strong> 小口係に ¥30,000 を、普通預金から引き出して渡した。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>小口現金</td><td class="al-right">30,000</td><td>普通預金</td><td class="al-right">30,000</td></tr></tbody></table></div>
+<p><strong class="label">例8</strong> 1週間の支払いについて、通信費 ¥4,000、旅費交通費 ¥6,500、消耗品費 ¥2,500 の報告を受け、<strong>ただちに</strong> 同じ額を普通預金から補給した。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>通信費</td><td class="al-right">4,000</td><td>普通預金</td><td class="al-right">13,000</td></tr><tr><td>旅費交通費</td><td class="al-right">6,500</td><td></td><td class="al-right"></td></tr><tr><td>消耗品費</td><td class="al-right">2,500</td><td></td><td class="al-right"></td></tr></tbody></table></div>
+<p>報告と補給が同時なら、小口現金は「減って、すぐ同じ額だけ増える」ので、仕訳に出てきません。</p>
+<h2 id="t-account">T勘定・ボックス図</h2>
+<h3 id="t-over-short">現金過不足のT勘定</h3>
+<p>例1〜例3の現金過不足勘定です。決算で残高がゼロになります。</p>
+<p><strong class="label">現金過不足</strong></p>
+<div class="table-wrap"><table class="md-taccount"><thead><tr><th>借方</th><th>貸方</th></tr></thead><tbody><tr><td>現金 3,000</td><td>旅費交通費 2,000</td></tr><tr><td></td><td>雑損 1,000</td></tr></tbody></table></div>
+<h3 id="petty-book">小口現金出納帳</h3>
+<p>例8の1週間を小口現金出納帳に書くと、次のとおりです。支払いを <strong>内訳の欄</strong> にも書き分けます。</p>
+<div class="table-wrap"><table class="md-table md-wide"><thead><tr><th class="al-right">受入</th><th>摘要</th><th class="al-right">支払</th><th class="al-right">通信費</th><th class="al-right">旅費交通費</th><th class="al-right">消耗品費</th></tr></thead><tbody><tr><td class="al-right">30,000</td><td>前週繰越</td><td class="al-right"></td><td class="al-right"></td><td class="al-right"></td><td class="al-right"></td></tr><tr><td class="al-right"></td><td>郵便切手</td><td class="al-right">4,000</td><td class="al-right">4,000</td><td class="al-right"></td><td class="al-right"></td></tr><tr><td class="al-right"></td><td>タクシー代</td><td class="al-right">6,500</td><td class="al-right"></td><td class="al-right">6,500</td><td class="al-right"></td></tr><tr><td class="al-right"></td><td>文房具</td><td class="al-right">2,500</td><td class="al-right"></td><td class="al-right"></td><td class="al-right">2,500</td></tr><tr><td class="al-right"></td><td>合計</td><td class="al-right">13,000</td><td class="al-right">4,000</td><td class="al-right">6,500</td><td class="al-right">2,500</td></tr><tr><td class="al-right">13,000</td><td>本日補給</td><td class="al-right"></td><td class="al-right"></td><td class="al-right"></td><td class="al-right"></td></tr><tr><td class="al-right"></td><td>次週繰越</td><td class="al-right">30,000</td><td class="al-right"></td><td class="al-right"></td><td class="al-right"></td></tr><tr><td class="al-right">43,000</td><td></td><td class="al-right">43,000</td><td class="al-right"></td><td class="al-right"></td><td class="al-right"></td></tr></tbody></table></div>
+<ul><li>支払の合計 = 内訳の合計(13,000)</li><li>補給後の残高は、いつも定額の 30,000 に戻る</li></ul>
+<h3 id="bank-book">当座預金出納帳と当座借越</h3>
+<p>「借/貸」の欄は、預金があるときは <strong>借</strong>、当座借越の状態のときは <strong>貸</strong> と書きます。</p>
+<div class="table-wrap"><table class="md-table md-wide"><thead><tr><th>日付・摘要</th><th class="al-right">預入</th><th class="al-right">引出</th><th>借/貸</th><th class="al-right">残高</th></tr></thead><tbody><tr><td>1日 前月繰越</td><td class="al-right">100,000</td><td class="al-right"></td><td>借</td><td class="al-right">100,000</td></tr><tr><td>12日 買掛金の支払(引落し)</td><td class="al-right"></td><td class="al-right">150,000</td><td>貸</td><td class="al-right">50,000</td></tr><tr><td>20日 売掛金の回収(振込)</td><td class="al-right">80,000</td><td class="al-right"></td><td>借</td><td class="al-right">30,000</td></tr></tbody></table></div>
+<p>12日は残高を超えて引き出したので、50,000 の当座借越(貸)。20日の入金で借越を返し、残りの 30,000 が預金(借)になります。</p>
+<aside class="memo"><div class="memo-title">📌 ここを覚える</div><ul><li>帳簿と実際の現金が合わない → <strong>現金過不足</strong> で実際の額に合わせる</li><li>決算まで原因不明: 借方残高なら <strong>雑損</strong>、貸方残高なら <strong>雑益</strong></li><li>当座預金のマイナスは、決算で <strong>当座借越(負債)</strong> に振り替える</li><li>小口現金は <strong>使った分だけ補給</strong> する(定額資金前渡法)</li></ul></aside>
+<h2 id="traps">引っかけポイント</h2>
+<ol><li>現金過不足は「実際の額に帳簿を合わせる」。実際が少なければ現金を減らす(現金は貸方)。</li><li>原因がわかったら、現金ではなく <strong>現金過不足を取り消す</strong>(現金はすでに実際の額に合わせてある)。</li><li>決算で原因不明: 現金過不足が借方残高なら <strong>雑損</strong>、貸方残高なら <strong>雑益</strong>。</li><li>決算の日に見つけた不一致は、現金過不足を使わず、すぐに雑損・雑益にする。</li><li>普通預金への振込みや入金は「現金」ではない。口座ごとに勘定を設定していたら、「普通預金A銀行」のような勘定を使う。</li><li>当座借越は負債。決算で、当座預金のマイナスを資産に残したままにしない。</li></ol>
+<h2 id="fs">決算書ではここに出る</h2>
+<p>貸借対照表の「現金及び預金」。当座借越は「短期借入金」などの負債として表示されます。</p>
+<h2 id="check">確認問題</h2>
+<p>答えは、問題をタップすると出ます。</p>
+<details>
+<summary>Q1. 決算で、現金過不足勘定に借方残高があり、原因がわからなかった。何に振り替える?</summary>
+<p>雑損。(貸方残高なら雑益)</p>
+</details>
+<details>
+<summary>Q2. 決算で、当座預金勘定が貸方残高だった。どうする?</summary>
+<p>当座借越(または借入金)に振り替える。負債として表示するため。</p>
+</details>
+<details>
+<summary>Q3. 定額 ¥20,000 の小口現金で、1週間に ¥7,000 使った。補給する額は?</summary>
+<p>¥7,000。使った分だけ補給して、定額の ¥20,000 に戻す。</p>
+</details></article>
+    <section class="card">
+      <h2>この論点の問題を解く</h2>
+      <p>仕訳を入力すると、その場で採点と解説が出ます。無料・登録なしで使えます。</p>
+      <a class="btn primary" href="../#/topic/B03">現金・預金の問題を解く</a>
+    </section>
+    <section class="card">
+      <h2>2027年4月から変わる論点</h2>
+      <div class="tlist"><a class="trow" href="./"><span class="tname">変更点の一覧</span><span class="chev">›</span></a><a class="trow" href="lease.html"><span class="tname">リース</span><span class="chev">›</span></a><a class="trow" href="factoring.html"><span class="tname">ファクタリング</span><span class="chev">›</span></a><a class="trow" href="denshi-kiroku-saiken.html"><span class="tname">電子記録債権</span><span class="chev">›</span></a><a class="trow" href="ginko-kanjo-chosei.html"><span class="tname">銀行勘定調整表</span><span class="chev">›</span></a><a class="trow" href="uriage-genka-tairitsu.html"><span class="tname">売上原価対立法</span><span class="chev">›</span></a><a class="trow" href="jokyaku-teiritsuho.html"><span class="tname">固定資産の除却と定率法</span><span class="chev">›</span></a><a class="trow" href="teiritsuho-200.html"><span class="tname">200%定率法</span><span class="chev">›</span></a><a class="trow" href="urikake-credit.html"><span class="tname">売掛金とクレジット</span><span class="chev">›</span></a></div>
+    </section>
+    <footer class="muted small">
+      <p>出題範囲は、日本商工会議所の <a href="https://www.kentei.ne.jp/bookkeeping/exam-list" target="_blank" rel="noopener">2027年度適用の出題区分表</a> にもとづいています。例題と文章はすべてオリジナルです。このサイトは日本商工会議所とは関係ありません。</p>
+      <p>更新日: 2026年12月25日</p>
+    </footer>
+  </main>
+</body>
+</html>
