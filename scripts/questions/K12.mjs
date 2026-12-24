@@ -148,12 +148,14 @@ export default function build() {
 
   // 7. 目標売上高営業利益率
   {
-    const rate = 20;
+    // 目標の率が貢献利益率のちょうど半分だと、「固定費 ÷ 目標の率」というまちがいでも正解になるので避ける
+    const rate = 10;
     const gap = step('貢献利益率 − 目標の売上高営業利益率(%)', 'sub', [cmr.value, rate]);
     const m = step('固定費 × 100', 'mul', [f.value, 100]);
     const ans = step('売上高(固定費 ÷ その差)', 'div', [m.value, gap.value]);
     const add = step('誤答: 貢献利益率 + 目標の利益率', 'add', [cmr.value, rate]);
     const wrong = step('誤答: 固定費 ÷ その合計', 'div', [m.value, add.value]);
+    const only = step('誤答: 固定費 ÷ 目標の利益率', 'div', [m.value, rate]);
     questions.push(
       numericQ({
         id: 'K12-007',
@@ -163,7 +165,10 @@ export default function build() {
         answer: ans.value,
         calc: [v, cm, cmM, cmr, f, gap, m, ans],
         explanation: `売上高を S とすると、貢献利益 ${cmr.value}%S − 固定費 ${yen(f.value)} = 営業利益 ${rate}%S。${cmr.value}% − ${rate}% = ${gap.value}% なので、S = ${yen(f.value)} ÷ ${gap.value}% = ${yen(ans.value)}。`,
-        mistakes: [{ value: wrong.value, calc: [v, cm, cmM, cmr, f, m, add, wrong], why: '営業利益の分は、貢献利益率から引く(足さない)。' }],
+        mistakes: [
+          { value: wrong.value, calc: [v, cm, cmM, cmr, f, m, add, wrong], why: '営業利益の分は、貢献利益率から引く(足さない)。' },
+          { value: only.value, calc: [f, m, only], why: '目標の利益率で割るのではない。貢献利益率から目標の利益率を引いた残りの率で、固定費を回収する。' },
+        ],
         ref: { topic: T, anchor: 'target' },
       }),
     );
