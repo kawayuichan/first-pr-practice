@@ -12,6 +12,11 @@ export function yen(n) {
   return `¥${fmt(n)}`;
 }
 
+/** 問題の単位をつけた数。円は円記号、ほかは後ろに単位。例: (120, "個") → "120個"、(1500, "円") → "¥1,500" */
+export function withUnit(n, unit = '円') {
+  return unit === '円' ? yen(n) : `${fmt(n)}${unit}`;
+}
+
 /**
  * 入力された金額の文字列を整数にする。全角数字・カンマ・円記号・空白を許す。
  * 数として読めないときは null。
