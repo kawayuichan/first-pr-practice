@@ -6,11 +6,13 @@
 //   scripts/questions/<ID>.mjs → data/questions/<ID>.json(金額はスクリプトで計算)
 //   textbook/src/<ID>.md       → textbook/<ID>.md({{ 計算式 }} を数字に置換)
 //   data/manifest.json         … アプリとオフライン用キャッシュが読む目次
+//   guide/*.html・sitemap.xml   … 検索から来た人が読む解説ページ(オフライン用キャッシュには入れない)
 
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { buildGuide } from './lib/guide.mjs';
 import { renderTemplate } from './lib/template.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -93,6 +95,7 @@ export async function buildAll() {
     files,
   };
   outputs.set('data/manifest.json', JSON.stringify(manifest, null, 2) + '\n');
+  for (const [f, content] of buildGuide(ROOT, topics)) outputs.set(f, content);
   return outputs;
 }
 
@@ -104,6 +107,9 @@ function staleFiles(outputs) {
   }
   for (const f of listFiles('textbook', '.md')) {
     if (!outputs.has(`textbook/${f}`)) stale.push(`textbook/${f}`);
+  }
+  for (const f of listFiles('guide', '.html')) {
+    if (!outputs.has(`guide/${f}`)) stale.push(`guide/${f}`);
   }
   return stale;
 }

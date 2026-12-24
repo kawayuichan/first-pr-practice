@@ -28,6 +28,7 @@ export function contentFiles() {
     'data/official/accounts_2027.json',
     'data/accounts_supplement.json',
     ...filesIn('app', '.js'),
+    ...filesIn('guide', '.html'),
     'index.html',
     'manifest.webmanifest',
   ].filter((f) => fs.existsSync(rel(f)));

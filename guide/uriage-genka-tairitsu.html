@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- 自動生成ファイルです。直接編集せず scripts/guide/ を編集して npm run build を実行してください -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>簿記3級・2級 売上原価対立法の仕訳(販売のつど売上原価に振り替える方法)</title>
+  <meta name="description" content="2027年4月から日商簿記3級の範囲になる売上原価対立法。三分法とのちがい、仕入・売上・返品・決算の仕訳を、例題つきで説明します。">
+  <link rel="canonical" href="https://kawayuichan.github.io/first-pr-practice/guide/uriage-genka-tairitsu.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="簿記3級・2級 売上原価対立法の仕訳(販売のつど売上原価に振り替える方法)">
+  <meta property="og:description" content="2027年4月から日商簿記3級の範囲になる売上原価対立法。三分法とのちがい、仕入・売上・返品・決算の仕訳を、例題つきで説明します。">
+  <meta property="og:url" content="https://kawayuichan.github.io/first-pr-practice/guide/uriage-genka-tairitsu.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="theme-color" content="#1f5fbf" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1724" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../app/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../app/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../app/style.css">
+</head>
+<body>
+  <header class="bar"><p class="guide-site"><a href="../">簿記2級 参考書と問題集</a></p><a class="bar-link" href="./">変更点の一覧</a></header>
+  <main class="wrap guide">
+    <h1>簿記3級・2級 売上原価対立法の仕訳(販売のつど売上原価に振り替える方法)</h1>
+    <section class="card guide-changed">
+      <h2>2027年4月から変わったところ</h2>
+      <ul><li><strong>売上原価対立法</strong>(販売のつど、原価を売上原価に振り替える方法)は、2級から3級へ移る</li><li>2級の問題でも、前提の知識として使う</li></ul>
+    </section>
+    <article class="textbook"><h2 id="summary">要点3行</h2>
+<ol><li>売上原価対立法は、商品を <strong>売るたびに</strong> その原価を「商品」から「売上原価」に振り替える方法(販売のつど売上原価勘定に振り替える方法)。</li><li>仕入れたときは <strong>商品(資産)</strong> を増やし、売ったときは「売掛金 / 売上(売価)」と同時に「<strong>売上原価 / 商品(原価)</strong>」を書く。</li><li>商品勘定はいつも手元の在庫(原価)、売上原価勘定は売れた分の原価を表すので、決算で売上原価を計算する仕訳(しーくりくりしー)は <strong>いらない</strong>。</li></ol>
+<h2 id="patterns">仕訳パターン</h2>
+<h3 id="purchase">仕入れたとき</h3>
+<p><strong class="label">例1</strong> 商品 ¥60,000 を掛けで仕入れた。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>商品</td><td class="al-right">60,000</td><td>買掛金</td><td class="al-right">60,000</td></tr></tbody></table></div>
+<p>三分法の「仕入」の代わりに、資産の <strong>商品</strong> を使います。</p>
+<h3 id="sale">売り上げたとき</h3>
+<p><strong class="label">例2</strong> 原価 ¥40,000 の商品を ¥55,000 で売り上げ、代金は掛けとした。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>売掛金</td><td class="al-right">55,000</td><td>売上</td><td class="al-right">55,000</td></tr><tr><td>売上原価</td><td class="al-right">40,000</td><td>商品</td><td class="al-right">40,000</td></tr></tbody></table></div>
+<p>1行目は <strong>売価</strong>(売った値段)、2行目は <strong>原価</strong> です。この取引のもうけは 15,000。</p>
+<h3 id="returns">返品</h3>
+<p><strong class="label">例3</strong> 例2の商品のうち、売価 ¥11,000(原価 ¥8,000)が品違いのため返品された。売上も売上原価も取り消す。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>売上</td><td class="al-right">11,000</td><td>売掛金</td><td class="al-right">11,000</td></tr><tr><td>商品</td><td class="al-right">8,000</td><td>売上原価</td><td class="al-right">8,000</td></tr></tbody></table></div>
+<p><strong class="label">例4</strong> 例1の商品のうち ¥6,000 を、品違いのため仕入先に返品した。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>買掛金</td><td class="al-right">6,000</td><td>商品</td><td class="al-right">6,000</td></tr></tbody></table></div>
+<h3 id="compare">三分法との違い</h3>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>取引</th><th>三分法</th><th>対立法</th></tr></thead><tbody><tr><td>仕入れた</td><td>仕入 / 買掛金</td><td>商品 / 買掛金</td></tr><tr><td>売った(売価)</td><td>売掛金 / 売上</td><td>売掛金 / 売上</td></tr><tr><td>売った分の原価</td><td>(仕訳なし)</td><td>売上原価 / 商品</td></tr><tr><td>決算</td><td>しーくりくりしー</td><td>(仕訳なし)</td></tr><tr><td>在庫の勘定</td><td>繰越商品</td><td>商品</td></tr></tbody></table></div>
+<p>(対立法 = 売上原価対立法。しーくりくりしー = 「仕入 / 繰越商品」と「繰越商品 / 仕入」の2本)</p>
+<p>どちらの方法でも、損益計算書の売上原価と、貸借対照表の商品の金額は <strong>同じ</strong> になります。</p>
+<h2 id="t-account">T勘定・ボックス図</h2>
+<h3 id="t-accounts">商品勘定と売上原価勘定</h3>
+<p>期首の商品 ¥20,000 に、例1〜例4の取引があったとします。</p>
+<p><strong class="label">商品</strong></p>
+<div class="table-wrap"><table class="md-taccount"><thead><tr><th>借方</th><th>貸方</th></tr></thead><tbody><tr><td>前期繰越 20,000</td><td>売上原価 40,000</td></tr><tr><td>買掛金 60,000</td><td>買掛金 6,000</td></tr><tr><td>売上原価 8,000</td><td>次期繰越 42,000</td></tr></tbody></table></div>
+<p><strong class="label">売上原価</strong></p>
+<div class="table-wrap"><table class="md-taccount"><thead><tr><th>借方</th><th>貸方</th></tr></thead><tbody><tr><td>商品 40,000</td><td>商品 8,000</td></tr></tbody></table></div>
+<ul><li>売上原価の残高 = 32,000(売れて、返ってこなかった分の原価)</li><li>商品の残高 = 42,000(手元に残っている在庫の原価)</li></ul>
+<h3 id="box">ボックス図で確かめる</h3>
+<div class="table-wrap"><table class="md-taccount"><thead><tr><th>借方</th><th>貸方</th></tr></thead><tbody><tr><td>期首商品 20,000</td><td>売上原価 32,000</td></tr><tr><td>当期の仕入(返品後) 54,000</td><td>期末商品 42,000</td></tr></tbody></table></div>
+<p>左の合計 74,000 = 右の合計 74,000。三分法で決算に計算する「期首 + 仕入 − 期末 = 売上原価」と同じ関係が、期中ずっと成り立っています。</p>
+<aside class="memo"><div class="memo-title">📌 ここを覚える</div><ul><li>仕入れたら <strong>商品(資産)</strong> を増やす。仕入勘定は使わない</li><li>売ったら「売掛金 / 売上」(<strong>売価</strong>)と「売上原価 / 商品」(<strong>原価</strong>)の2本</li><li>決算の <strong>しーくりくりしーはいらない</strong></li><li>売上の返品は <strong>2本</strong>(売価で売上を、原価で売上原価を取り消す)</li></ul></aside>
+<h2 id="traps">引っかけポイント</h2>
+<ol><li>売上は <strong>売価</strong>、売上原価と商品は <strong>原価</strong>。2行目を売価で書かない。</li><li>仕入れたときに「仕入」勘定は使わない。<strong>商品</strong> を増やす。</li><li>決算で「仕入 / 繰越商品」「繰越商品 / 仕入」の仕訳はしない。</li><li>売上の返品は2行。売価で売上を取り消し、原価で売上原価を取り消して商品に戻す。</li><li>仕入の返品は「買掛金 / 商品」。</li></ol>
+<h2 id="fs">決算書ではここに出る</h2>
+<p>損益計算書の「売上原価」と貸借対照表の「商品」。三分法でも売上原価対立法でも数字は同じです。実務では、レジや在庫管理のシステムが販売のつど原価を記録するので、この方法がよく使われます。</p>
+<h2 id="check">確認問題</h2>
+<p>答えは、問題をタップすると出ます。</p>
+<details>
+<summary>Q1. 売上原価対立法で、商品を掛けで仕入れたときの借方の科目は?</summary>
+<p>商品。</p>
+</details>
+<details>
+<summary>Q2. 原価 ¥30,000 の商品を ¥45,000 で売り上げた。売上原価 / 商品 の金額は?</summary>
+<p>¥30,000(原価で書く)。</p>
+</details>
+<details>
+<summary>Q3. 売上原価対立法で、決算に売上原価を計算する仕訳は必要?</summary>
+<p>必要ない。売るたびに売上原価に振り替えているため。</p>
+</details></article>
+    <section class="card">
+      <h2>この論点の問題を解く</h2>
+      <p>仕訳を入力すると、その場で採点と解説が出ます。無料・登録なしで使えます。</p>
+      <a class="btn primary" href="../#/topic/B05">売上原価対立法の問題を解く</a>
+    </section>
+    <section class="card">
+      <h2>2027年4月から変わる論点</h2>
+      <div class="tlist"><a class="trow" href="./"><span class="tname">変更点の一覧</span><span class="chev">›</span></a><a class="trow" href="lease.html"><span class="tname">リース</span><span class="chev">›</span></a><a class="trow" href="factoring.html"><span class="tname">ファクタリング</span><span class="chev">›</span></a><a class="trow" href="denshi-kiroku-saiken.html"><span class="tname">電子記録債権</span><span class="chev">›</span></a><a class="trow" href="ginko-kanjo-chosei.html"><span class="tname">銀行勘定調整表</span><span class="chev">›</span></a><a class="trow" href="jokyaku-teiritsuho.html"><span class="tname">固定資産の除却と定率法</span><span class="chev">›</span></a><a class="trow" href="teiritsuho-200.html"><span class="tname">200%定率法</span><span class="chev">›</span></a><a class="trow" href="urikake-credit.html"><span class="tname">売掛金とクレジット</span><span class="chev">›</span></a><a class="trow" href="genkin-yokin.html"><span class="tname">現金・預金</span><span class="chev">›</span></a></div>
+    </section>
+    <footer class="muted small">
+      <p>出題範囲は、日本商工会議所の <a href="https://www.kentei.ne.jp/bookkeeping/exam-list" target="_blank" rel="noopener">2027年度適用の出題区分表</a> にもとづいています。例題と文章はすべてオリジナルです。このサイトは日本商工会議所とは関係ありません。</p>
+      <p>更新日: 2026年12月25日</p>
+    </footer>
+  </main>
+</body>
+</html>

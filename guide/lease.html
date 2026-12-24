@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- 自動生成ファイルです。直接編集せず scripts/guide/ を編集して npm run build を実行してください -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>簿記2級 リース会計の仕訳(2027年4月からの新しい基準)</title>
+  <meta name="description" content="2027年4月からの日商簿記2級のリース会計。使用権資産とリース負債の仕訳を、利子込み法・利子抜き法・短期リースに分けて、計算例つきで説明します。">
+  <link rel="canonical" href="https://kawayuichan.github.io/first-pr-practice/guide/lease.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="簿記2級 リース会計の仕訳(2027年4月からの新しい基準)">
+  <meta property="og:description" content="2027年4月からの日商簿記2級のリース会計。使用権資産とリース負債の仕訳を、利子込み法・利子抜き法・短期リースに分けて、計算例つきで説明します。">
+  <meta property="og:url" content="https://kawayuichan.github.io/first-pr-practice/guide/lease.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="theme-color" content="#1f5fbf" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1724" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../app/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../app/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../app/style.css">
+</head>
+<body>
+  <header class="bar"><p class="guide-site"><a href="../">簿記2級 参考書と問題集</a></p><a class="bar-link" href="./">変更点の一覧</a></header>
+  <main class="wrap guide">
+    <h1>簿記2級 リース会計の仕訳(2027年4月からの新しい基準)</h1>
+    <section class="card guide-changed">
+      <h2>2027年4月から変わったところ</h2>
+      <ul><li>借手は、リースを2つの種類に分けない。原則として <strong>使用権資産</strong> と <strong>リース負債</strong> を計上する</li><li>短期リース・少額リースは、払うたびに <strong>支払リース料</strong> にしてもよい</li><li>土地や建物を借りるときも、2級では <strong>支払リース料</strong> か使用権資産を使う</li></ul>
+    </section>
+    <article class="textbook"><h2 id="summary">要点3行</h2>
+<ol><li>機械や車などをリースで借りたら、借手は使う権利を <strong>使用権資産</strong>、払う義務を <strong>リース負債</strong> として計上する(新しいリース会計基準)。</li><li><strong>利子込み法</strong> はリース料の総額で計上し、<strong>利子抜き法</strong> は総額から利息相当額を引いた額で計上して、利息は毎期 <strong>定額法</strong> で支払利息にする。使用権資産は減価償却する。</li><li>12か月以内の <strong>短期リース</strong> や <strong>少額リース</strong> は、資産・負債にせず、払うたびに <strong>支払リース料</strong>(賃貸借処理)にできる。不動産の賃借も、賃貸借処理と使用権資産の両方がある。</li></ol>
+<h2 id="patterns">仕訳パターン</h2>
+<p>新しい基準では、借手はリースを2つの種類に分けず、原則として使用権資産とリース負債を計上します(旧基準のファイナンス・リースとオペレーティング・リースの区分、リース資産・リース債務の科目は使わない)。2級では、取引がリースに当たるかどうかの判断は問われません(問題文で与えられる)。</p>
+<h3 id="gross">利子込み法</h3>
+<p><strong class="label">例1</strong> 期首に、複合機をリースで借りて使い始めた。リース期間は5年、リース料は年額 ¥240,000(毎年期末に当座預金口座から後払い)。利子込み法で処理する。</p>
+<ul><li>リース料総額 = 240,000 × 5年 = 1,200,000</li></ul>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>使用権資産</td><td class="al-right">1,200,000</td><td>リース負債</td><td class="al-right">1,200,000</td></tr></tbody></table></div>
+<p><strong class="label">例2</strong> 期末に、1回目のリース料を支払った。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>リース負債</td><td class="al-right">240,000</td><td>当座預金</td><td class="al-right">240,000</td></tr></tbody></table></div>
+<p><strong class="label">例3</strong> 決算で、使用権資産を耐用年数5年(リース期間)、残存価額ゼロ、定額法、間接法で減価償却する。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>減価償却費</td><td class="al-right">240,000</td><td>使用権資産減価償却累計額</td><td class="al-right">240,000</td></tr></tbody></table></div>
+<p>利子込み法では利息を分けないので、支払利息は出てきません。</p>
+<h3 id="net">利子抜き法</h3>
+<p><strong class="label">例4</strong> 例1と同じリースを、利子抜き法で処理する。リース料総額 ¥1,200,000 のうち、利息相当額は ¥150,000。</p>
+<ul><li>使用権資産・リース負債 = 1,200,000 − 150,000 = 1,050,000</li><li>1年分の利息(定額法)= 150,000 ÷ 5年 = 30,000</li></ul>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>使用権資産</td><td class="al-right">1,050,000</td><td>リース負債</td><td class="al-right">1,050,000</td></tr></tbody></table></div>
+<p>リース料を払ったとき(期末):</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>リース負債</td><td class="al-right">210,000</td><td>当座預金</td><td class="al-right">240,000</td></tr><tr><td>支払利息</td><td class="al-right">30,000</td><td></td><td class="al-right"></td></tr></tbody></table></div>
+<p>決算の減価償却:</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>減価償却費</td><td class="al-right">210,000</td><td>使用権資産減価償却累計額</td><td class="al-right">210,000</td></tr></tbody></table></div>
+<ul><li>払ったリース料のうち、利息の分は <strong>支払利息</strong>、残りは <strong>リース負債</strong> を減らす</li><li>2級の利子抜き法の利息は <strong>定額法</strong> だけ(利息法は1級の範囲)</li></ul>
+<h3 id="midyear">期の途中で始まったとき</h3>
+<p><strong class="label">例5</strong> 10月1日に、営業用の車両をリースで借りて使い始めた(決算日は3月31日)。リース期間は4年、リース料は年額 ¥360,000(毎年9月30日に後払い)、利息相当額は ¥120,000。利子抜き法で処理する。</p>
+<ul><li>使用権資産 = 360,000 × 4 − 120,000 = 1,320,000</li><li>決算の減価償却費(10月〜3月の6か月)= 1,320,000 ÷ 4 × 6 ÷ 12 = 165,000</li><li>まだ払っていない6か月分の利息 = 120,000 ÷ 4 × 6 ÷ 12 = 15,000</li></ul>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>減価償却費</td><td class="al-right">165,000</td><td>使用権資産減価償却累計額</td><td class="al-right">165,000</td></tr><tr><td>支払利息</td><td class="al-right">15,000</td><td>未払利息</td><td class="al-right">15,000</td></tr></tbody></table></div>
+<p>リース料は9月30日に払うので、決算日までの6か月分の利息を <strong>未払利息</strong> として計上します(<a href="../#/topic/B10">収益・費用と経過勘定</a> の経過勘定と同じ)。</p>
+<h3 id="short">短期リース・少額リース</h3>
+<p>リース期間が <strong>12か月以内</strong> の短期リースや、金額の小さい少額リースは、使用権資産・リース負債を計上せず、払うたびに費用にできます(賃貸借処理)。</p>
+<p><strong class="label">例6</strong> 6か月だけ借りる契約の機械のリース料(月額) ¥50,000 を、普通預金口座から支払った。賃貸借処理する。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>支払リース料</td><td class="al-right">50,000</td><td>普通預金</td><td class="al-right">50,000</td></tr></tbody></table></div>
+<h3 id="realestate">不動産を借りたとき</h3>
+<p>事務所や土地を借りたときも、リースです。2級では、次の両方が出題されます。</p>
+<ul><li><strong>賃貸借処理</strong>: 家賃・地代を払うたびに <strong>支払リース料</strong>(2級では支払家賃・支払地代を使わない)</li><li><strong>使用権資産として計上</strong>: 例1・例4と同じように、使用権資産とリース負債を計上する</li></ul>
+<p>問題文の指示に従います。</p>
+<h2 id="t-account">T勘定・ボックス図</h2>
+<h3 id="compare">利子込み法と利子抜き法</h3>
+<p>例1・例4の、1年目の金額です。</p>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>項目</th><th class="al-right">利子込み法</th><th class="al-right">利子抜き法</th></tr></thead><tbody><tr><td>使用権資産(開始時)</td><td class="al-right">1,200,000</td><td class="al-right">1,050,000</td></tr><tr><td>支払利息</td><td class="al-right">0</td><td class="al-right">30,000</td></tr><tr><td>減価償却費</td><td class="al-right">240,000</td><td class="al-right">210,000</td></tr><tr><td>費用の合計</td><td class="al-right">240,000</td><td class="al-right">240,000</td></tr></tbody></table></div>
+<p>どちらの方法でも、1年目の費用の合計は同じになります(利息が定額法のため)。</p>
+<h3 id="t-liability">リース負債(利子抜き法)</h3>
+<p>例4の1年目のリース負債です。</p>
+<p><strong class="label">リース負債</strong></p>
+<div class="table-wrap"><table class="md-taccount"><thead><tr><th>借方</th><th>貸方</th></tr></thead><tbody><tr><td>当座預金(支払い) 210,000</td><td>使用権資産(開始時) 1,050,000</td></tr><tr><td>次期繰越 840,000</td><td></td></tr></tbody></table></div>
+<aside class="memo"><div class="memo-title">📌 ここを覚える</div><ul><li>リースで借りたら「<strong>使用権資産 / リース負債</strong>」</li><li>利子込み法は <strong>リース料総額</strong>、利子抜き法は <strong>総額 − 利息相当額</strong> で計上</li><li>利子抜き法の利息は <strong>定額法</strong> で、払うたびに支払利息</li><li>使用権資産は減価償却する(使用権資産減価償却累計額)</li><li>短期(12か月以内)・少額リースは、払うたびに <strong>支払リース料</strong></li></ul></aside>
+<h2 id="traps">引っかけポイント</h2>
+<ol><li>旧基準の科目(リース資産・リース債務)は使わない。新基準は使用権資産・リース負債。</li><li>利子込み法で、支払利息を計上しない。払ったリース料は全額リース負債を減らす。</li><li>利子抜き法で、払ったリース料の全額をリース負債から減らさない。利息分は支払利息。</li><li>期の途中で始まったら、減価償却も利息も月割り。払う日が決算日より後なら、利息は未払利息で計上する。</li><li>短期リースは12か月以内。賃貸借処理では支払リース料を使う(2級では支払家賃・支払地代を使わない)。</li></ol>
+<h2 id="fs">決算書ではここに出る</h2>
+<p>使用権資産は有形固定資産(または無形固定資産)に、リース負債は負債(1年以内に払う分は流動負債、それ以外は固定負債)に表示します。新しい基準では、多くのリースが貸借対照表に載るので、負債が増えて見えます。</p>
+<h2 id="check">確認問題</h2>
+<p>答えは、問題をタップすると出ます。</p>
+<details>
+<summary>Q1. リース期間3年、リース料年額 ¥100,000 のリースを、利子込み法で始めた。使用権資産の額は?</summary>
+<p>¥300,000(リース料総額)。</p>
+</details>
+<details>
+<summary>Q2. Q1 を利子抜き法(利息相当額 ¥30,000)で処理したとき、1回のリース料の支払いで支払利息はいくら?</summary>
+<p>¥10,000(定額法。残りの 90,000 はリース負債を減らす)。</p>
+</details>
+<details>
+<summary>Q3. リース期間8か月の機械のリース料を払った。賃貸借処理するときの科目は?</summary>
+<p>支払リース料(12か月以内の短期リース)。</p>
+</details></article>
+    <section class="card">
+      <h2>この論点の問題を解く</h2>
+      <p>仕訳を入力すると、その場で採点と解説が出ます。無料・登録なしで使えます。</p>
+      <a class="btn primary" href="../#/topic/C13">リースの問題を解く</a>
+    </section>
+    <section class="card">
+      <h2>2027年4月から変わる論点</h2>
+      <div class="tlist"><a class="trow" href="./"><span class="tname">変更点の一覧</span><span class="chev">›</span></a><a class="trow" href="factoring.html"><span class="tname">ファクタリング</span><span class="chev">›</span></a><a class="trow" href="denshi-kiroku-saiken.html"><span class="tname">電子記録債権</span><span class="chev">›</span></a><a class="trow" href="ginko-kanjo-chosei.html"><span class="tname">銀行勘定調整表</span><span class="chev">›</span></a><a class="trow" href="uriage-genka-tairitsu.html"><span class="tname">売上原価対立法</span><span class="chev">›</span></a><a class="trow" href="jokyaku-teiritsuho.html"><span class="tname">固定資産の除却と定率法</span><span class="chev">›</span></a><a class="trow" href="teiritsuho-200.html"><span class="tname">200%定率法</span><span class="chev">›</span></a><a class="trow" href="urikake-credit.html"><span class="tname">売掛金とクレジット</span><span class="chev">›</span></a><a class="trow" href="genkin-yokin.html"><span class="tname">現金・預金</span><span class="chev">›</span></a></div>
+    </section>
+    <footer class="muted small">
+      <p>出題範囲は、日本商工会議所の <a href="https://www.kentei.ne.jp/bookkeeping/exam-list" target="_blank" rel="noopener">2027年度適用の出題区分表</a> にもとづいています。例題と文章はすべてオリジナルです。このサイトは日本商工会議所とは関係ありません。</p>
+      <p>更新日: 2026年12月25日</p>
+    </footer>
+  </main>
+</body>
+</html>

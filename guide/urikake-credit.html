@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- 自動生成ファイルです。直接編集せず scripts/guide/ を編集して npm run build を実行してください -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>簿記3級・2級 クレジット売掛金(キャッシュレス決済)と電子記録債権の仕訳</title>
+  <meta name="description" content="売掛金・買掛金・クレジット売掛金・電子記録債権の仕訳。2027年4月からの日商簿記の範囲に合わせ、キャッシュレス決済の手数料の処理も例題つきで説明します。">
+  <link rel="canonical" href="https://kawayuichan.github.io/first-pr-practice/guide/urikake-credit.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="簿記3級・2級 クレジット売掛金(キャッシュレス決済)と電子記録債権の仕訳">
+  <meta property="og:description" content="売掛金・買掛金・クレジット売掛金・電子記録債権の仕訳。2027年4月からの日商簿記の範囲に合わせ、キャッシュレス決済の手数料の処理も例題つきで説明します。">
+  <meta property="og:url" content="https://kawayuichan.github.io/first-pr-practice/guide/urikake-credit.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="theme-color" content="#1f5fbf" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1724" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../app/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../app/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../app/style.css">
+</head>
+<body>
+  <header class="bar"><p class="guide-site"><a href="../">簿記2級 参考書と問題集</a></p><a class="bar-link" href="./">変更点の一覧</a></header>
+  <main class="wrap guide">
+    <h1>簿記3級・2級 クレジット売掛金(キャッシュレス決済)と電子記録債権の仕訳</h1>
+    <section class="card guide-changed">
+      <h2>2027年4月から変わったところ</h2>
+      <ul><li><strong>クレジット売掛金</strong> に、キャッシュレス決済を含むと書かれた</li><li>約束手形が出題されなくなり、期日の決済は電子記録債権・電子記録債務で学ぶ</li></ul>
+    </section>
+    <article class="textbook"><h2 id="summary">要点3行</h2>
+<ol><li>商品の代金をあとで受け取る権利が <strong>売掛金</strong>、あとで払う義務が <strong>買掛金</strong>。得意先・仕入先ごとの明細は <strong>売掛金元帳・買掛金元帳</strong> に書く。</li><li>クレジットカードやスマホの決済アプリ(キャッシュレス決済)で売ったら <strong>クレジット売掛金</strong>。決済会社への手数料は、売ったときに <strong>支払手数料</strong> にする。</li><li><strong>電子記録債権・電子記録債務</strong> は、売掛金・買掛金を電子的に記録したもの。発生記録で売掛金・買掛金から振り替え、期日に口座で決済される。</li></ol>
+<h2 id="patterns">仕訳パターン</h2>
+<h3 id="ar-ap">売掛金と買掛金</h3>
+<p><strong class="label">例1</strong> 得意先に対する売掛金 ¥100,000 が、普通預金口座に振り込まれた。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>普通預金</td><td class="al-right">100,000</td><td>売掛金</td><td class="al-right">100,000</td></tr></tbody></table></div>
+<p><strong class="label">例2</strong> 仕入先に対する買掛金 ¥70,000 を、当座預金口座から支払った。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>買掛金</td><td class="al-right">70,000</td><td>当座預金</td><td class="al-right">70,000</td></tr></tbody></table></div>
+<p>売上・仕入は、商品を売った・仕入れたときにすでに記録しています。代金を受け取る・払うときは、<strong>売掛金・買掛金を減らす</strong> だけです。</p>
+<h3 id="credit">クレジット売掛金(キャッシュレス決済を含む)</h3>
+<p><strong class="label">例3</strong> 商品 ¥50,000 をクレジットカード払いで売り上げた。決済会社への手数料は販売額の2%で、売り上げたときに計上する。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>クレジット売掛金</td><td class="al-right">49,000</td><td>売上</td><td class="al-right">50,000</td></tr><tr><td>支払手数料</td><td class="al-right">1,000</td><td></td><td class="al-right"></td></tr></tbody></table></div>
+<p><strong class="label">例4</strong> 例3の代金が、決済会社から普通預金口座に入金された。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>普通預金</td><td class="al-right">49,000</td><td>クレジット売掛金</td><td class="al-right">49,000</td></tr></tbody></table></div>
+<ul><li>代金を払ってくれるのはお客さんではなく <strong>決済会社</strong> なので、ふつうの売掛金と分けて <strong>クレジット売掛金</strong> にする</li><li>スマホの決済アプリなどのキャッシュレス決済も同じ処理</li><li>売上は <strong>全額</strong>。手数料は売上から引かず、支払手数料(費用)にする</li></ul>
+<h3 id="denshi">電子記録債権・電子記録債務</h3>
+<p>売掛金・買掛金を、取引銀行などを通じて電子的に記録したものです。<strong>発生記録</strong> で売掛金(買掛金)から振り替え、<strong>支払期日</strong> に口座で決済されます。</p>
+<p><strong class="label">例5(受け取る側)</strong> 得意先に対する売掛金 ¥200,000 について、電子記録債権の発生記録が行われた。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>電子記録債権</td><td class="al-right">200,000</td><td>売掛金</td><td class="al-right">200,000</td></tr></tbody></table></div>
+<p><strong class="label">例6(受け取る側)</strong> 例5の支払期日になり、普通預金口座に入金された。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>普通預金</td><td class="al-right">200,000</td><td>電子記録債権</td><td class="al-right">200,000</td></tr></tbody></table></div>
+<p><strong class="label">例7(払う側)</strong> 仕入先に対する買掛金 ¥150,000 について、電子記録債務の発生記録を行った。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>買掛金</td><td class="al-right">150,000</td><td>電子記録債務</td><td class="al-right">150,000</td></tr></tbody></table></div>
+<p><strong class="label">例8(払う側)</strong> 例7の支払期日になり、当座預金口座から引き落とされた。</p>
+<div class="table-wrap"><table class="md-journal"><thead><tr><th>借方科目</th><th class="al-right">金額</th><th>貸方科目</th><th class="al-right">金額</th></tr></thead><tbody><tr><td>電子記録債務</td><td class="al-right">150,000</td><td>当座預金</td><td class="al-right">150,000</td></tr></tbody></table></div>
+<h2 id="t-account">T勘定・ボックス図</h2>
+<h3 id="t-ar">売掛金のボックス図</h3>
+<p>売掛金は、掛けで売ると増え、回収・返品・電子記録債権への振替で減ります。</p>
+<div class="table-wrap"><table class="md-taccount"><thead><tr><th>借方</th><th>貸方</th></tr></thead><tbody><tr><td>期首残高 80,000</td><td>回収 250,000</td></tr><tr><td>掛け売上 400,000</td><td>電子記録債権へ 60,000</td></tr><tr><td></td><td>返品 10,000</td></tr><tr><td></td><td>期末残高 160,000</td></tr></tbody></table></div>
+<p>期末残高 = 期首 + 掛け売上 − 回収 − 電子記録債権への振替 − 返品 = 160,000</p>
+<h3 id="ledgers">総勘定元帳と売掛金元帳</h3>
+<p>売掛金元帳(得意先元帳)は、得意先ごとの売掛金の明細です。<strong>全得意先の残高の合計 = 総勘定元帳の売掛金の残高</strong> になります。</p>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>得意先</th><th class="al-right">売掛金の残高</th></tr></thead><tbody><tr><td>A商店</td><td class="al-right">90,000</td></tr><tr><td>B商店</td><td class="al-right">55,000</td></tr><tr><td>C商店</td><td class="al-right">15,000</td></tr><tr><td>合計(= 総勘定元帳の売掛金)</td><td class="al-right">160,000</td></tr></tbody></table></div>
+<p>得意先の名前をそのまま勘定にする方法(人名勘定。「A商店」など)もあり、勘定科目表では売掛金・買掛金の許容科目になっています。</p>
+<aside class="memo"><div class="memo-title">📌 ここを覚える</div><ul><li>商品の代金を後で受け取る = <strong>売掛金</strong>、後で払う = <strong>買掛金</strong></li><li>カード・キャッシュレス決済 = <strong>クレジット売掛金</strong>。手数料は売ったときに <strong>支払手数料</strong></li><li>電子記録債権の発生 = 「<strong>電子記録債権 / 売掛金</strong>」(売上ではない)</li><li>電子記録債務の発生 = 「<strong>買掛金 / 電子記録債務</strong>」(まだ払っていない)</li><li>売掛金元帳の残高の合計 = <strong>総勘定元帳の売掛金</strong></li></ul></aside>
+<h2 id="traps">引っかけポイント</h2>
+<ol><li>代金を受け取る・払うときに、売上・仕入は使わない(売ったとき・仕入れたときに記録済み)。</li><li>クレジット・キャッシュレス決済の代金は <strong>クレジット売掛金</strong>。ふつうの売掛金と混ぜない。</li><li>決済手数料は <strong>支払手数料</strong>。売上を手数料の分だけ少なくしない。代金が入金されたときにも手数料は書かない(売ったときに記録済み)。</li><li>電子記録債権の発生は「電子記録債権 / 売掛金」。売上ではない。</li><li>電子記録債務の発生は「買掛金 / 電子記録債務」。まだお金は払っていない(当座預金は動かない)。</li></ol>
+<h2 id="fs">決算書ではここに出る</h2>
+<p>貸借対照表の「売掛金」「電子記録債権」(合わせて売上債権)と「買掛金」「電子記録債務」(仕入債務)。</p>
+<h2 id="check">確認問題</h2>
+<p>答えは、問題をタップすると出ます。</p>
+<details>
+<summary>Q1. クレジットカード払いで商品を売ったとき、代金を受け取る権利の勘定は?</summary>
+<p>クレジット売掛金。</p>
+</details>
+<details>
+<summary>Q2. 売掛金について電子記録債権の発生記録が行われた。仕訳は?</summary>
+<p>電子記録債権 / 売掛金。</p>
+</details>
+<details>
+<summary>Q3. A商店 ¥40,000、B商店 ¥25,000 の売掛金があるとき、総勘定元帳の売掛金の残高は?</summary>
+<p>¥65,000(得意先ごとの残高の合計)</p>
+</details></article>
+    <section class="card">
+      <h2>この論点の問題を解く</h2>
+      <p>仕訳を入力すると、その場で採点と解説が出ます。無料・登録なしで使えます。</p>
+      <a class="btn primary" href="../#/topic/B06">売掛金とクレジットの問題を解く</a>
+    </section>
+    <section class="card">
+      <h2>2027年4月から変わる論点</h2>
+      <div class="tlist"><a class="trow" href="./"><span class="tname">変更点の一覧</span><span class="chev">›</span></a><a class="trow" href="lease.html"><span class="tname">リース</span><span class="chev">›</span></a><a class="trow" href="factoring.html"><span class="tname">ファクタリング</span><span class="chev">›</span></a><a class="trow" href="denshi-kiroku-saiken.html"><span class="tname">電子記録債権</span><span class="chev">›</span></a><a class="trow" href="ginko-kanjo-chosei.html"><span class="tname">銀行勘定調整表</span><span class="chev">›</span></a><a class="trow" href="uriage-genka-tairitsu.html"><span class="tname">売上原価対立法</span><span class="chev">›</span></a><a class="trow" href="jokyaku-teiritsuho.html"><span class="tname">固定資産の除却と定率法</span><span class="chev">›</span></a><a class="trow" href="teiritsuho-200.html"><span class="tname">200%定率法</span><span class="chev">›</span></a><a class="trow" href="genkin-yokin.html"><span class="tname">現金・預金</span><span class="chev">›</span></a></div>
+    </section>
+    <footer class="muted small">
+      <p>出題範囲は、日本商工会議所の <a href="https://www.kentei.ne.jp/bookkeeping/exam-list" target="_blank" rel="noopener">2027年度適用の出題区分表</a> にもとづいています。例題と文章はすべてオリジナルです。このサイトは日本商工会議所とは関係ありません。</p>
+      <p>更新日: 2026年12月25日</p>
+    </footer>
+  </main>
+</body>
+</html>

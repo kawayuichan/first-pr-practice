@@ -15,6 +15,7 @@ GitHub リモートは `kawayuichan/first-pr-practice`。
 - `textbook/src/<ID>.md` … 参考書の元ファイル。`{{ 式 }}` はビルド時に計算される。`textbook/<ID>.md` は自動生成
 - `scripts/questions/<ID>.mjs` … 問題の生成スクリプト(金額は `step()` で計算)。`data/questions/<ID>.json` は自動生成
 - `index.html`・`app/`・`sw.js` … アプリ本体(外部ライブラリなし、オフライン対応、GitHub Pages のルート公開)
+- `guide/*.html`・`sitemap.xml` … 検索から来た人が読む解説ページ(2027年4月から変わる論点だけ)。自動生成。元は `scripts/guide/`(題名・説明・変わったところ)と参考書の元ファイル。中身を直したら `scripts/guide/pages.mjs` の `UPDATED` も直す
 - `tests/` … 自動テスト(`node --test`)
 
 コマンド: `npm run build`(生成)、`npm test`(生成物が最新か+全テスト)、`npm run serve`(http://localhost:8000/ で確認)。

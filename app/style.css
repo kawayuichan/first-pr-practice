@@ -432,3 +432,14 @@ table.fill-table.tb-big td.tb-blank { min-width: 7.6em; }
 .weak-table td:first-child { white-space: normal; }
 .untouched summary { cursor: pointer; font-weight: 600; }
 .untouched .next-topic { margin-top: 8px; }
+
+/* 解説ページ(guide/) */
+.guide-site { flex: 1; margin: 0; font-weight: 700; }
+.guide-site a { color: inherit; text-decoration: none; }
+.guide > h1 { font-size: 1.35rem; line-height: 1.5; margin: 8px 0 16px; }
+.guide-changed { border-left: 4px solid var(--primary); }
+.guide-changed h2, .guide > .card h2 { margin-top: 0; font-size: 1.05rem; }
+.guide-changed ul { margin: 0; padding-left: 1.4em; }
+.guide > .card { margin-top: 24px; }
+.guide footer { margin-top: 24px; }
+.guide-index table.md-table td:first-child { white-space: normal; width: 32%; }
