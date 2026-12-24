@@ -156,7 +156,7 @@ function entryInline(e) {
 
 function topicStatusText(t, st) {
   if (!t.questions && !t.textbook) return '<span class="tstat off">準備中</span>';
-  if (!st) return `<span class="tstat">${t.count}問 未着手</span>`;
+  if (!st) return `<span class="tstat">${t.count}問</span>`;
   return `<span class="tstat">正解 ${st.solved.size}/${t.count}・正答率 ${pct(st.rate)}</span>`;
 }
 
