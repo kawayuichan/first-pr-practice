@@ -2,8 +2,9 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { INDEX, PAGES, SITE } from '../scripts/guide/pages.mjs';
-import { exists, list, read, topicIds } from './helpers.mjs';
+import { buildGuide } from '../scripts/lib/guide.mjs';
+import { INDEX, NAME, PAGES, SITE } from '../scripts/guide/pages.mjs';
+import { exists, list, read, readJSON, topicIds } from './helpers.mjs';
 
 const files = list('guide', '.html');
 const textOf = (html) => html.replace(/<head>[\s\S]*?<\/head>/, '').replace(/<[^>]+>/g, ' ');
@@ -23,6 +24,29 @@ test('題名と説明はページごとにちがい、検索結果に収まる�
   }
 });
 
+const updated = readJSON('scripts/guide/updated.json');
+
+test('更新日は、中身が変わったページだけ新しくなる', () => {
+  const root = new URL('..', import.meta.url).pathname;
+  const dates = (today) => JSON.parse(new Map(buildGuide(root, readJSON('data/topics.json').topics, today)).get('scripts/guide/updated.json'));
+  assert.deepEqual(dates('2099-01-01'), updated);
+  for (const { date } of Object.values(updated)) assert.match(date, /^\d{4}-\d\d-\d\d$/);
+});
+
+test('トップのページ: 名前・正式な URL・共有用の部品がある', () => {
+  const html = read('index.html');
+  assert.equal(readJSON('manifest.webmanifest').name, NAME);
+  assert.ok(html.includes(`<title>${NAME}|`));
+  assert.ok(html.includes(`<link rel="canonical" href="${SITE}">`));
+  assert.ok(html.includes(`<meta property="og:image" content="${SITE}guide/ogp.png">`));
+  assert.ok(exists('guide/ogp.png'));
+  const [title, og, desc, ogDesc] = [/<title>([^<]+)/, /og:title" content="([^"]+)/, /name="description" content="([^"]+)/, /og:description" content="([^"]+)/].map((re) => re.exec(html)[1]);
+  assert.equal(og, title);
+  assert.equal(ogDesc, desc);
+  const { topics } = readJSON('data/manifest.json');
+  assert.ok(desc.includes(`${topics.reduce((n, t) => n + t.count, 0)}問`), '問題の数');
+});
+
 for (const f of files) {
   test(`guide/${f}`, () => {
     const html = read(`guide/${f}`);
@@ -31,6 +55,17 @@ for (const f of files) {
     assert.ok(html.includes(`<link rel="canonical" href="${url}">`), '正式な URL');
     assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc>`), 'sitemap.xml にある');
     assert.equal((html.match(/<h1>/g) ?? []).length, 1, '大見出しは1つ');
+
+    // 検索と共有のための部品
+    const page = [INDEX, ...PAGES].find((p) => p.slug === slug);
+    const date = updated[slug].date;
+    assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>${date}</lastmod>`), 'サイトマップの更新日');
+    assert.ok(html.includes(`<meta property="og:image" content="${SITE}guide/ogp.png">`), '共有したときの画像');
+    const [crumbs, article] = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1]);
+    assert.equal(crumbs.itemListElement.at(-1).item, url);
+    assert.deepEqual(crumbs.itemListElement.map((i) => i.position), crumbs.itemListElement.map((_, i) => i + 1));
+    assert.ok(crumbs.itemListElement.every((i) => i.name));
+    assert.deepEqual([article.headline, article.dateModified, article.author.name], [page.title, date, NAME]);
 
     const text = textOf(html);
     assert.doesNotMatch(text, /\b[BCK]\d\d\b/, '論点IDだけでは意味がわからない');

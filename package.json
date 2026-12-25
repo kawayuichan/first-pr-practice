@@ -1,7 +1,7 @@
 {
   "name": "boki2-study",
   "private": true,
-  "description": "日商簿記2級(2027年4月以降の新範囲)の自分専用 参考書+問題集 Webアプリ",
+  "description": "日商簿記2級(2027年4月以降の新範囲)の「簿記2級問題集」Webアプリ",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
