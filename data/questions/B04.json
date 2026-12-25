@@ -725,9 +725,17 @@
             null,
             null,
             null,
-            25,
+            {
+              "blank": true,
+              "kind": "number",
+              "answer": 25
+            },
             160,
-            4000
+            {
+              "blank": true,
+              "kind": "number",
+              "answer": 4000
+            }
           ],
           [
             "",
@@ -746,7 +754,11 @@
             null,
             null,
             null,
-            25,
+            {
+              "blank": true,
+              "kind": "number",
+              "answer": 25
+            },
             160,
             {
               "blank": true,
@@ -906,6 +918,52 @@
           "result": [
             8,
             9
+          ]
+        },
+        {
+          "label": "22日 残高(前からある分)",
+          "op": "mul",
+          "args": [
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "result": [
+            5,
+            9
+          ]
+        },
+        {
+          "label": "22日の残高 = 15日の残高",
+          "op": "add",
+          "args": [
+            [
+              4,
+              7
+            ]
+          ],
+          "result": [
+            5,
+            7
+          ]
+        },
+        {
+          "label": "28日に @160 を全部払い出す",
+          "op": "add",
+          "args": [
+            [
+              5,
+              7
+            ]
+          ],
+          "result": [
+            7,
+            4
           ]
         },
         {
@@ -1221,7 +1279,11 @@
               "answer": 16500
             },
             50,
-            330,
+            {
+              "blank": true,
+              "kind": "number",
+              "answer": 330
+            },
             {
               "blank": true,
               "kind": "number",
@@ -1254,14 +1316,22 @@
             null,
             null,
             70,
-            350,
+            {
+              "blank": true,
+              "kind": "number",
+              "answer": 350
+            },
             {
               "blank": true,
               "kind": "number",
               "answer": 24500
             },
             30,
-            350,
+            {
+              "blank": true,
+              "kind": "number",
+              "answer": 350
+            },
             {
               "blank": true,
               "kind": "number",
@@ -1352,6 +1422,24 @@
             [
               2,
               6
+            ]
+          ],
+          "result": [
+            2,
+            9
+          ]
+        },
+        {
+          "label": "14日の残高 = 数量 × 単価",
+          "op": "mul",
+          "args": [
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              8
             ]
           ],
           "result": [

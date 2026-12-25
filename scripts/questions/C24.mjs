@@ -132,7 +132,7 @@ export default function build() {
         id: 'C24-005',
         topic: T,
         difficulty: 1,
-        prompt: `材料の帳簿棚卸高は ${yen(book)}、実地棚卸高は ${yen(real)} だった。棚卸減耗は正常なもの(原価性がある)である。`,
+        prompt: `材料の帳簿棚卸高は ${yen(book)}、実地棚卸高は ${yen(real)} だった。棚卸減耗は正常なもの(原価性がある)で、経費の勘定を使わずに処理する。`,
         choices: ['製造間接費', '材料', '棚卸減耗損', '仕掛品', '売上原価', '雑損'],
         debit: [line('製造間接費', lost.value)],
         credit: [line('材料', lost.value)],
@@ -141,7 +141,7 @@ export default function build() {
         mistakes: [
           {
             entry: { debit: [line('棚卸減耗損', lost.value)], credit: [line('材料', lost.value)] },
-            why: '工場の材料の正常な減耗は、製造原価(製造間接費)にする。',
+            why: '工場の材料のふつうの減耗は製造原価。経費の勘定を使わない指示なので、直接、製造間接費にする。',
           },
         ],
         ref: { topic: T, anchor: 'materials' },

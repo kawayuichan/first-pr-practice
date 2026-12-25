@@ -188,7 +188,7 @@ export default function build() {
         id: 'B13-006',
         topic: T,
         difficulty: 2,
-        prompt: `次の精算表(一部)の空欄を埋めなさい。決算整理: (1) 期末商品棚卸高は ${yen(endStock)}。売上原価は仕入の行で計算する。(2) 備品は定額法(残存価額ゼロ、耐用年数${life}年)で減価償却する(間接法)。何も書かない欄は空けたままにする。`,
+        prompt: `次の精算表(一部)の空欄を埋めなさい。決算整理: (1) 期末商品棚卸高は ${yen(endStock)}。売上原価は仕入の行で計算する。(2) 備品は定額法(残存価額ゼロ、耐用年数${life}年)で減価償却する(間接法)。`,
         table: {
           title: '精算表(一部)',
           columns: WS_COLUMNS,
@@ -256,7 +256,7 @@ export default function build() {
         id: 'B13-007',
         topic: T,
         difficulty: 3,
-        prompt: `次の精算表の空欄を埋めなさい。決算整理は、売掛金の期末残高に対して${rate}%の貸倒引当金を差額補充法で設定することだけである。何も書かない欄は空けたままにする。`,
+        prompt: `次の精算表の空欄を埋めなさい。決算整理は、売掛金の期末残高に対して${rate}%の貸倒引当金を差額補充法で設定することだけである。`,
         table: {
           title: '精算表',
           columns: WS_COLUMNS,

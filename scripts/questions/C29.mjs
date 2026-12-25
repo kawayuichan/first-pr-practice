@@ -55,7 +55,7 @@ export default function build() {
         topic: T,
         format: F,
         difficulty: 3,
-        prompt: `${data}X2年3月期の連結精算表(貸借対照表の一部)の空欄を埋めなさい。貸倒引当金と非支配株主持分は貸方の項目。何も書かない欄は空けたままにする。`,
+        prompt: `${data}X2年3月期の連結精算表(貸借対照表の一部)の空欄を埋めなさい。貸倒引当金と非支配株主持分は貸方の項目。`,
         table: {
           title: '連結精算表(一部)',
           columns: [

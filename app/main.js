@@ -420,7 +420,8 @@ function tableForm(q) {
   const t = q.table;
   const right = (c) => (t.columns[c].align === 'right' ? ' class="al-right"' : '');
   const title = t.title ? `<div class="tb-title">${esc(t.title)}</div>` : '';
-  const note = '<p class="muted small">空欄に記入します。何も書かない欄は、空けたままにします。表が横に長いときは、横にスクロールできます。</p>';
+  const empty = t.rows.flat().some((cell) => cell?.blank && cell.answer == null); // 答えが「何も書かない」の欄がある
+  const note = `<p class="muted small">空欄に記入します。${empty ? '何も書かない欄は、空けたままにします。' : ''}表が横に長いときは、横にスクロールできます。</p>`;
   // 100万円以上の金額がある表は、金額の欄を広げて「1,500,000」が切れないようにする(表ごとに決めるので、欄ごとの答えの桁はわからない)
   const big = t.rows.flat().some((cell) => {
     const v = cell && typeof cell === 'object' ? (cell.kind === 'number' ? cell.answer : null) : cell;

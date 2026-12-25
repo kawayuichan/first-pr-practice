@@ -265,9 +265,9 @@ export default function build() {
       ['', ...empty3, ...empty3, b.q, b.p, bA.value],
       ['15日 売上', ...empty3, a.q, a.p, blankNum(out15aA.value), ...empty3],
       ['', ...empty3, blankNum(out15b.value), b.p, blankNum(out15bA.value), blankNum(bal15.value), b.p, blankNum(bal15A.value)],
-      ['22日 仕入', c.q, c.p, cA.value, ...empty3, bal15.value, b.p, bal15A.value],
+      ['22日 仕入', c.q, c.p, cA.value, ...empty3, blankNum(bal15.value), b.p, blankNum(bal15A.value)],
       ['', ...empty3, ...empty3, c.q, c.p, cA.value],
-      ['28日 売上', ...empty3, bal15.value, b.p, blankNum(out28bA.value), ...empty3],
+      ['28日 売上', ...empty3, blankNum(bal15.value), b.p, blankNum(out28bA.value), ...empty3],
       ['', ...empty3, blankNum(out28c.value), c.p, blankNum(out28cA.value), bal28.value, c.p, blankNum(bal28A.value)],
       ['払出の合計', ...empty3, null, null, blankNum(outTotal.value), ...empty3],
     ];
@@ -289,6 +289,9 @@ export default function build() {
           mulCheck(R.r28a, C.outQ, C.outP, C.outA, '28日 払出(1行目)'),
           mulCheck(R.r28b, C.outQ, C.outP, C.outA, '28日 払出(2行目)'),
           mulCheck(R.r28b, C.balQ, C.balP, C.balA, '28日 残高'),
+          mulCheck(5, C.balQ, C.balP, C.balA, '22日 残高(前からある分)'),
+          { label: '22日の残高 = 15日の残高', op: 'add', args: [[R.r15b, C.balQ]], result: [5, C.balQ] },
+          { label: '28日に @160 を全部払い出す', op: 'add', args: [[5, C.balQ]], result: [R.r28a, C.outQ] },
           { label: '8日の @160 の残り = 仕入 − 15日の払出', op: 'sub', args: [[2, C.balQ], [R.r15b, C.outQ]], result: [R.r15b, C.balQ] },
           { label: '22日の @170 の残り = 仕入 − 28日の払出', op: 'sub', args: [[6, C.balQ], [R.r28b, C.outQ]], result: [R.r28b, C.balQ] },
           {
@@ -353,9 +356,9 @@ export default function build() {
     const rows = [
       ['1日 前月繰越', q0, p0, a0.value, ...empty3, q0, p0, a0.value],
       ['6日 仕入', q1, p1, a1.value, ...empty3, bal1Q.value, blankNum(avg1.value), blankNum(bal1A.value)],
-      ['14日 売上', ...empty3, sale1, blankNum(avg1.value), blankNum(out2A.value), bal2Q.value, avg1.value, blankNum(bal2A.value)],
+      ['14日 売上', ...empty3, sale1, blankNum(avg1.value), blankNum(out2A.value), bal2Q.value, blankNum(avg1.value), blankNum(bal2A.value)],
       ['20日 仕入', q3, p3, a3.value, ...empty3, bal3Q.value, blankNum(avg3.value), blankNum(bal3A.value)],
-      ['27日 売上', ...empty3, sale2, avg3.value, blankNum(out4A.value), bal4Q.value, avg3.value, blankNum(bal4A.value)],
+      ['27日 売上', ...empty3, sale2, blankNum(avg3.value), blankNum(out4A.value), bal4Q.value, blankNum(avg3.value), blankNum(bal4A.value)],
       ['払出の合計', ...empty3, null, null, blankNum(outTotal.value), ...empty3],
     ];
     questions.push(
@@ -371,6 +374,7 @@ export default function build() {
           { label: '6日の平均単価', op: 'div', args: [[1, C.balA], [1, C.balQ]], result: [1, C.balP] },
           { label: '14日の払出金額', op: 'mul', args: [[2, C.outQ], [2, C.outP]], result: [2, C.outA] },
           { label: '14日の残高金額', op: 'sub', args: [[1, C.balA], [2, C.outA]], result: [2, C.balA] },
+          { label: '14日の残高 = 数量 × 単価', op: 'mul', args: [[2, C.balQ], [2, C.balP]], result: [2, C.balA] },
           { label: '20日の残高金額', op: 'add', args: [[2, C.balA], [3, C.inA]], result: [3, C.balA] },
           { label: '20日の平均単価', op: 'div', args: [[3, C.balA], [3, C.balQ]], result: [3, C.balP] },
           { label: '27日の払出金額', op: 'mul', args: [[4, C.outQ], [4, C.outP]], result: [4, C.outA] },

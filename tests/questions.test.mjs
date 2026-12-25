@@ -312,3 +312,24 @@ for (const { file, data } of files) {
     }
   });
 }
+
+describe('問題文と選択肢の書き方(検算で見つかった形)', () => {
+  const all = files.flatMap((f) => f.data.questions);
+
+  test('科目の名前が問題文にある仕訳では、許容科目(どちらでも正解になる科目)を選択肢に並べない', () => {
+    const bad = [];
+    for (const q of all) {
+      if (q.type !== 'journal') continue;
+      for (const { account } of entryLines(q.answer)) {
+        if (!q.prompt.includes(account)) continue;
+        for (const c of q.choices) if (c !== account && accountIndex.alternatives.get(account)?.has(c)) bad.push(`${q.id}: ${account} と ${c}`);
+      }
+    }
+    assert.deepEqual(bad, []);
+  });
+
+  test('「空けたまま」と書くのは、何も書かない入力欄があるときだけ', () => {
+    const bad = all.filter((q) => /空けたまま/.test(q.prompt) && !(q.table && tableBlanks(q.table).some(({ cell }) => cell.answer === null)));
+    assert.deepEqual(bad.map((q) => q.id), []);
+  });
+});
