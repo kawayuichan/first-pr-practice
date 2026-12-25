@@ -84,7 +84,7 @@ export default function build() {
         topic: T,
         difficulty: 2,
         prompt: `固定資産税の納税通知書を受け取ったときに、1年分 ${yen(total)} を未払固定資産税として計上している。本日、第1期分(4回のうち1回分)を普通預金口座から納付した。`,
-        choices: ['租税公課', '未払固定資産税', '普通預金', '仮払金', HOJINZEI, '未払金'],
+        choices: ['租税公課', '未払固定資産税', '普通預金', '仮払金', HOJINZEI, '未払法人税等'],
         debit: [line('未払固定資産税', first.value)],
         credit: [line('普通預金', first.value)],
         calc: [first],

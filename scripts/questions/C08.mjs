@@ -152,7 +152,7 @@ export default function build() {
         id: 'C08-004',
         topic: T,
         difficulty: 3,
-        prompt: `売買目的で、D社株式を1回目に${n1}株を1株 ${yen(p1)}、2回目に${n2}株を1株 ${yen(p2)} で買っていた(手数料はなし)。このうち${sold}株を1株 ${yen(price)} で売り、代金は普通預金口座に入金された。`,
+        prompt: `売買目的で、D社株式を1回目に${n1}株を1株 ${yen(p1)}、2回目に${n2}株を1株 ${yen(p2)} で買っていた(手数料はなし。株式の払出単価は平均原価法で計算する)。このうち${sold}株を1株 ${yen(price)} で売り、代金は普通預金口座に入金された。`,
         choices: ['普通預金', '売買目的有価証券', '有価証券売却益', '有価証券売却損', '有価証券評価益', '未収入金'],
         debit: [line('普通預金', proceeds.value)],
         credit: [line('売買目的有価証券', soldBook.value), line('有価証券売却益', gain.value)],

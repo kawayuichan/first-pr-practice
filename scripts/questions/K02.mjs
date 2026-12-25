@@ -226,7 +226,7 @@ export default function build() {
         id: 'K02-009',
         topic: T,
         difficulty: 2,
-        prompt: `月末に材料の実地棚卸をしたところ、帳簿の数量 ${book}kg に対し、実際の数量は ${actual}kg だった(単価 @¥${price})。減耗はふつうに起きる程度のものである。`,
+        prompt: `月末に材料の実地棚卸をしたところ、帳簿の数量 ${book}kg に対し、実際の数量は ${actual}kg だった(単価 @¥${price})。減耗はふつうに起きる程度のものである。経費の勘定を使わずに処理する。`,
         choices: ['製造間接費', '材料', '仕掛品', '棚卸減耗損', '売上原価', '雑損'],
         debit: [line('製造間接費', amt.value)],
         credit: [line('材料', amt.value)],
@@ -236,6 +236,10 @@ export default function build() {
           {
             entry: { debit: [line('仕掛品', amt.value)], credit: [line('材料', amt.value)] },
             why: '減耗はどの製品の原価か特定できないので、仕掛品ではなく製造間接費。',
+          },
+          {
+            entry: { debit: [line('棚卸減耗損', amt.value)], credit: [line('材料', amt.value)] },
+            why: '工場の材料のふつうの減耗は製造原価。経費の勘定を使わない指示なので、直接、製造間接費にする。',
           },
         ],
         ref: { topic: T, anchor: 'shrinkage' },

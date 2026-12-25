@@ -109,7 +109,7 @@ export default function build() {
           },
           {
             entry: { debit: [line(HOJINZEI, tax), line('還付法人税等', refund.value)], credit: [line('仮払法人税等', interim)] },
-            why: '返ってくる権利は資産(未収還付法人税等)。還付法人税等は、前の年度の分が返ってくるときの収益の科目。',
+            why: '返ってくる権利は資産(未収還付法人税等)。還付法人税等は、前の年度の分が返ってくるときの科目。',
           },
         ],
         ref: { topic: T, anchor: 'refund-year-end' },
@@ -157,7 +157,7 @@ export default function build() {
         choices: ['未収還付法人税等', '還付法人税等', HOJINZEI, '雑益', '未収入金', '仮払法人税等'],
         debit: [line('未収還付法人税等', amt)],
         credit: [line('還付法人税等', amt)],
-        explanation: '前の年度の分が返ってくるのは **還付法人税等**(収益)。まだ入金されていないので **未収還付法人税等**(資産)。',
+        explanation: '前の年度の分が返ってくるのは **還付法人税等**(法人税等を減らす科目なので貸方)。まだ入金されていないので **未収還付法人税等**(資産)。',
         mistakes: [
           {
             entry: { debit: [line('未収還付法人税等', amt)], credit: [line(HOJINZEI, amt)] },
@@ -185,11 +185,11 @@ export default function build() {
         choices: ['普通預金', '未収還付法人税等', '還付法人税等', '雑益', '仮払法人税等', '未収入金'],
         debit: [line('普通預金', amt)],
         credit: [line('未収還付法人税等', amt)],
-        explanation: '還付されることが決まったときに、還付法人税等(収益)と未収還付法人税等(資産)を計上済み。入金されたら **未収還付法人税等** を減らす。',
+        explanation: '還付されることが決まったときに、還付法人税等と未収還付法人税等(資産)を計上済み。入金されたら **未収還付法人税等** を減らす。',
         mistakes: [
           {
             entry: { debit: [line('普通預金', amt)], credit: [line('還付法人税等', amt)] },
-            why: '還付法人税等(収益)は、還付が決まったときに計上済み。入金では未収還付法人税等を減らす。',
+            why: '還付法人税等は、還付が決まったときに計上済み。入金では未収還付法人税等を減らす。',
           },
         ],
         ref: { topic: T, anchor: 'additional' },
