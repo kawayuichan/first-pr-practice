@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Claude Code と一緒に、はじめてのプルリクエスト(PR)を出す練習をするためのリポジトリです。
 GitHub リモートは `kawayuichan/first-pr-practice`。
 
-ここで、ユーザー専用の **日商簿記2級「参考書+問題集」Webアプリ**(2027年4月以降のネット試験向け)を作っています。
+ここで **日商簿記2級「参考書+問題集」Webアプリ**(2027年4月以降のネット試験向け)を作っています。アプリの名前は **簿記2級問題集**(2026-12-25 にユーザーが決めた。名前に「日商」は入れない)。
 
 - `docs/scope.md` … 公式の出題区分表から作った論点リスト(論点IDの一覧)。**出題範囲の基準**
 - `docs/study-plan.md` … 学習順の提案
@@ -15,7 +15,7 @@ GitHub リモートは `kawayuichan/first-pr-practice`。
 - `textbook/src/<ID>.md` … 参考書の元ファイル。`{{ 式 }}` はビルド時に計算される。`textbook/<ID>.md` は自動生成
 - `scripts/questions/<ID>.mjs` … 問題の生成スクリプト(金額は `step()` で計算)。`data/questions/<ID>.json` は自動生成
 - `index.html`・`app/`・`sw.js` … アプリ本体(外部ライブラリなし、オフライン対応、GitHub Pages のルート公開)
-- `guide/*.html`・`sitemap.xml` … 検索から来た人が読む解説ページ(2027年4月から変わる論点だけ)。自動生成。元は `scripts/guide/`(題名・説明・変わったところ)と参考書の元ファイル。中身を直したら `scripts/guide/pages.mjs` の `UPDATED` も直す
+- `guide/*.html`・`sitemap.xml` … 検索から来た人が読む解説ページ(2027年4月から変わる論点だけ)。自動生成。元は `scripts/guide/`(題名・説明・変わったところ)と参考書の元ファイル。更新日は、中身が変わったページだけビルドのときに新しくなる(`scripts/guide/updated.json`)。共有したときの画像は `node scripts/guide/make-ogp.cjs` で作る
 - `tests/` … 自動テスト(`node --test`)
 
 コマンド: `npm run build`(生成)、`npm test`(生成物が最新か+全テスト)、`npm run serve`(http://localhost:8000/ で確認)。

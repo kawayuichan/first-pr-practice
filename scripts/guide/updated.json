@@ -1,0 +1,42 @@
+{
+  "index": {
+    "date": "2026-12-25",
+    "hash": "7c1448ebadb50e2c"
+  },
+  "lease": {
+    "date": "2026-12-25",
+    "hash": "894dbaacc7b293c0"
+  },
+  "factoring": {
+    "date": "2026-12-25",
+    "hash": "e27e129d3af6ad52"
+  },
+  "denshi-kiroku-saiken": {
+    "date": "2026-12-25",
+    "hash": "5095c0a407151775"
+  },
+  "ginko-kanjo-chosei": {
+    "date": "2026-12-25",
+    "hash": "238e80c33b1bfc1d"
+  },
+  "uriage-genka-tairitsu": {
+    "date": "2026-12-25",
+    "hash": "797a9c54e909bdbf"
+  },
+  "jokyaku-teiritsuho": {
+    "date": "2026-12-25",
+    "hash": "abe4d4a93de3d2f8"
+  },
+  "teiritsuho-200": {
+    "date": "2026-12-25",
+    "hash": "883f3aa6f7c04826"
+  },
+  "urikake-credit": {
+    "date": "2026-12-25",
+    "hash": "b07eec9159e79ff7"
+  },
+  "genkin-yokin": {
+    "date": "2026-12-25",
+    "hash": "094d90e99954ce6e"
+  }
+}

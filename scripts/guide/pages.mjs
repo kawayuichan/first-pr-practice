@@ -3,7 +3,7 @@
 //   changed … 「2027年4月から変わったところ」の箱に出す文(docs/scope.md 3章の内容)
 
 export const SITE = 'https://kawayuichan.github.io/first-pr-practice/';
-export const UPDATED = '2026-12-25';
+export const NAME = '簿記2級問題集';
 
 export const INDEX = {
   slug: 'index',

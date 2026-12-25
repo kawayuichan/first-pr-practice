@@ -7,6 +7,7 @@
 //   textbook/src/<ID>.md       → textbook/<ID>.md({{ 計算式 }} を数字に置換)
 //   data/manifest.json         … アプリとオフライン用キャッシュが読む目次
 //   guide/*.html・sitemap.xml   … 検索から来た人が読む解説ページ(オフライン用キャッシュには入れない)
+//   scripts/guide/updated.json … 解説ページごとの更新日(中身が変わったページだけ、ビルドした日になる)
 
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
