@@ -40,6 +40,8 @@ test('トップのページ: 名前・正式な URL・共有用の部品があ�
   assert.ok(html.includes(`<link rel="canonical" href="${SITE}">`));
   assert.ok(html.includes(`<meta property="og:image" content="${SITE}guide/ogp.png">`));
   assert.ok(exists('guide/ogp.png'));
+  // Search Console の確認用のタグ。消えると、検索の数字を見られなくなる
+  assert.match(html.split('</head>')[0], /<meta name="google-site-verification" content="[\w-]{43}">/);
   const [title, og, desc, ogDesc] = [/<title>([^<]+)/, /og:title" content="([^"]+)/, /name="description" content="([^"]+)/, /og:description" content="([^"]+)/].map((re) => re.exec(html)[1]);
   assert.equal(og, title);
   assert.equal(ogDesc, desc);
